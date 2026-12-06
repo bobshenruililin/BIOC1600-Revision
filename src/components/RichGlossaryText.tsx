@@ -28,13 +28,13 @@ for (const m of GLOSSARY_MATCHERS) {
 }
 
 interface InlineSegment {
-  type: 'text' | 'bold' | 'code';
+  type: 'text' | 'bold' | 'italic' | 'code';
   content: string;
 }
 
 function parseMarkdownInline(text: string): InlineSegment[] {
   const parts: InlineSegment[] = [];
-  const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+  const tokenRegex = /(\*\*(?:(?!\*\*).)+\*\*|\*[^*\n]+\*|`[^`]+`)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -45,6 +45,8 @@ function parseMarkdownInline(text: string): InlineSegment[] {
     const token = match[0];
     if (token.startsWith('**') && token.endsWith('**')) {
       parts.push({ type: 'bold', content: token.slice(2, -2) });
+    } else if (token.startsWith('*') && token.endsWith('*')) {
+      parts.push({ type: 'italic', content: token.slice(1, -1) });
     } else if (token.startsWith('`') && token.endsWith('`')) {
       parts.push({ type: 'code', content: token.slice(1, -1) });
     }
@@ -117,10 +119,26 @@ export function RichGlossaryText({
         );
       }
       if (seg.type === 'bold') {
+        const inner = seg.content.split(/(\*[^*\n]+\*)/g);
         return (
           <strong key={idx} className="font-semibold text-[#16333a]">
-            {renderWithGlossary(seg.content, seenIds)}
+            {inner.map((part, pIdx) =>
+              part.startsWith('*') && part.endsWith('*') && part.length > 2 ? (
+                <em key={pIdx} className="italic">
+                  {renderWithGlossary(part.slice(1, -1), seenIds)}
+                </em>
+              ) : (
+                <Fragment key={pIdx}>{renderWithGlossary(part, seenIds)}</Fragment>
+              )
+            )}
           </strong>
+        );
+      }
+      if (seg.type === 'italic') {
+        return (
+          <em key={idx} className="italic">
+            {renderWithGlossary(seg.content, seenIds)}
+          </em>
         );
       }
       return <Fragment key={idx}>{renderWithGlossary(seg.content, seenIds)}</Fragment>;

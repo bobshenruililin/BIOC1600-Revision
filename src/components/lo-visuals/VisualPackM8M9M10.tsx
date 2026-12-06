@@ -159,13 +159,17 @@ function M9LO2() {
       </div>
 
       <div className={o2 ? '' : 'bioc-paused'}>
-        <svg viewBox="0 0 540 198" className="w-full h-auto" role="img" aria-label="Animated mitochondrial ETC and H+ chemiosmosis">
+        <svg viewBox="0 0 540 206" className="w-full h-auto" role="img" aria-label="Animated mitochondrial ETC and H+ chemiosmosis">
           <rect x="6" y="6" width="528" height="62" rx="8" fill="#eaf0f7" />
-          <text x="16" y="24" fill="#2d5986" fontSize="11" fontWeight="700">Intermembrane Space (HIGH [H⁺] Proton Reservoir)</text>
-          <rect x="6" y="74" width="528" height="40" rx="6" fill="#fbf0e1" stroke="#e6c7a1" />
-          <text x="236" y="98" textAnchor="middle" fill="#b85828" fontSize="10.5" fontWeight="600">Inner Mitochondrial Membrane (Impermeable to H⁺!)</text>
-          <rect x="6" y="120" width="528" height="72" rx="8" fill="#ecf4f0" />
-          <text x="16" y="184" fill="#50686d" fontSize="10.5" fontWeight="600">Mitochondrial Matrix (LOW [H⁺]) · Glycolysis happens outside in Cytoplasm!</text>
+          <text x="16" y="24" fill="#2d5986" fontSize="11" fontWeight="700">Intermembrane Space (HIGH [H⁺])</text>
+          <rect x="6" y="74" width="528" height="44" rx="6" fill="#fbf0e1" stroke="#e6c7a1" />
+          <text x="460" y="93" textAnchor="middle" fill="#b85828" fontSize="10" fontWeight="700">Inner Membrane</text>
+          <text x="460" y="106" textAnchor="middle" fill="#b85828" fontSize="9.5" fontWeight="600">(Impermeable to H⁺)</text>
+          <rect x="6" y="124" width="528" height="76" rx="8" fill="#ecf4f0" />
+          <text x="16" y="191" fill="#50686d" fontSize="10.5" fontWeight="600">Mitochondrial Matrix (LOW [H⁺]) · Glycolysis happens outside in Cytoplasm!</text>
+
+          {/* Electron wire drawn BEHIND the complex boxes so I / III / IV stay crystal clear! */}
+          <path d="M 69,148 L 69,96 L 163,96 L 257,96 L 257,148" fill="none" stroke="#b85828" strokeWidth="3.2" className="bioc-flow" />
 
           {/* Complexes I, III, IV */}
           {[
@@ -174,15 +178,13 @@ function M9LO2() {
             { x: 230, lbl: 'IV' },
           ].map((c) => (
             <g key={c.lbl}>
-              <rect x={c.x} y="64" width="54" height="58" rx="9" fill="#126d5f" />
-              <text x={c.x + 27} y="97" textAnchor="middle" fill="white" fontSize="12" fontWeight="700">{c.lbl}</text>
+              <rect x={c.x} y="66" width="54" height="58" rx="9" fill="#126d5f" />
+              <text x={c.x + 27} y="99" textAnchor="middle" fill="white" fontSize="12" fontWeight="700">{c.lbl}</text>
             </g>
           ))}
 
-          {/* Electron wire */}
-          <path d="M 69,144 L 69,94 L 163,94 L 257,94 L 257,144" fill="none" stroke="#b85828" strokeWidth="3" className="bioc-flow" />
-          <text x="69" y="162" textAnchor="middle" fill="#16333a" fontSize="11" fontWeight="700">NADH → NAD⁺</text>
-          <text x="257" y="162" textAnchor="middle" fill={o2 ? '#126d5f' : '#9b3a24'} fontSize="11" fontWeight="700">
+          <text x="69" y="167" textAnchor="middle" fill="#16333a" fontSize="11" fontWeight="700">NADH → NAD⁺</text>
+          <text x="257" y="167" textAnchor="middle" fill={o2 ? '#126d5f' : '#9b3a24'} fontSize="11" fontWeight="700">
             {o2 ? '½ O₂ + 2H⁺ → H₂O ✓' : 'NO O₂! Jammed ✗'}
           </text>
 
@@ -203,19 +205,19 @@ function M9LO2() {
           </g>
 
           {/* ATP Synthase */}
-          <rect x="366" y="64" width="48" height="40" rx="8" fill="#b85828" />
-          <circle cx="390" cy="112" r="22" fill="#fffefa" stroke="#b85828" strokeWidth="3" />
+          <rect x="336" y="66" width="46" height="42" rx="8" fill="#b85828" />
+          <circle cx="359" cy="116" r="22" fill="#fffefa" stroke="#b85828" strokeWidth="3" />
           <g className="bioc-spin">
-            <line x1="390" y1="96" x2="390" y2="128" stroke="#b85828" strokeWidth="3" />
-            <line x1="374" y1="112" x2="406" y2="112" stroke="#b85828" strokeWidth="3" />
+            <line x1="359" y1="100" x2="359" y2="132" stroke="#b85828" strokeWidth="3" />
+            <line x1="343" y1="116" x2="375" y2="116" stroke="#b85828" strokeWidth="3" />
           </g>
-          <text x="472" y="92" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">ATP Synthase</text>
-          <text x="448" y="162" textAnchor="middle" fill={o2 ? '#126d5f' : '#9b3a24'} fontSize="12" fontWeight="700">
+          <text x="359" y="24" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">ATP Synthase ↓</text>
+          <text x="456" y="167" textAnchor="middle" fill={o2 ? '#126d5f' : '#9b3a24'} fontSize="12" fontWeight="700">
             {o2 ? 'ADP + Pi → ~28 ATP!' : '0 ETC ATP (Stalled)'}
           </text>
           <g style={{ opacity: o2 ? 1 : 0.15 }} className="bioc-fall">
-            <circle cx="390" cy="60" r="10" fill="#2d5986" />
-            <text x="390" y="64" textAnchor="middle" fill="white" fontSize="10" fontWeight="700">H⁺</text>
+            <circle cx="359" cy="60" r="10" fill="#2d5986" />
+            <text x="359" y="64" textAnchor="middle" fill="white" fontSize="10" fontWeight="700">H⁺</text>
           </g>
         </svg>
       </div>
