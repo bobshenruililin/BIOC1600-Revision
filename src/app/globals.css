@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --font-fraunces: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-source-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --atlas-bg: #f5f2ea;
+  --atlas-paper: #fffefa;
+  --atlas-paper-warm: #faf7f0;
+  --atlas-pale: #ecf4f0;
+  --atlas-sand: #fbf0e1;
+  --atlas-blue-wash: #edf2f8;
+  --atlas-sage-wash: #eef3ea;
+  --atlas-ink: #16333a;
+  --atlas-muted: #50686d;
+  --atlas-line: #dcd5c5;
+  --atlas-line-strong: #c5bca7;
+  --atlas-teal: #126d5f;
+  --atlas-teal-dark: #0d5247;
+  --atlas-rust: #b85828;
+  --atlas-blue: #2d5986;
+  --atlas-sage: #4a6b39;
+  --atlas-correct: #177850;
+  --atlas-wrong: #b53629;
+}
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--atlas-bg);
+  color: var(--atlas-ink);
+  font-family: var(--font-source-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Archival dot-grid background for interactive scientific workbenches */
+.atlas-grid-canvas {
+  background-color: var(--atlas-paper);
+  background-image: radial-gradient(circle, #d6cfc0 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Editorial serif heading utility */
+.font-editorial {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* Crisp custom range slider in Warm Atlas teal */
+input[type="range"] {
+  accent-color: var(--atlas-teal);
+  cursor: pointer;
+}
+
+/* Print optimization for reference sheet */
+@media print {
+  body {
+    background: white;
+    color: #111;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
