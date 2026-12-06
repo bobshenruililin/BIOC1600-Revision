@@ -78,3 +78,51 @@ input[type="range"] {
     display: none !important;
   }
 }
+
+/* Smooth scientific mechanism animations for inline LO diagrams */
+@keyframes biocFlowDash {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes biocRiseFade {
+  0% { transform: translateY(14px); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(-20px); opacity: 0; }
+}
+@keyframes biocFallFade {
+  0% { transform: translateY(-18px); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+@keyframes biocSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes biocGentlePulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+.bioc-flow {
+  stroke-dasharray: 6 6;
+  animation: biocFlowDash 1.15s linear infinite;
+}
+.bioc-rise {
+  animation: biocRiseFade 1.85s ease-in-out infinite;
+}
+.bioc-rise-delay {
+  animation: biocRiseFade 1.85s ease-in-out 0.65s infinite;
+}
+.bioc-fall {
+  animation: biocFallFade 1.35s ease-in-out infinite;
+}
+.bioc-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: biocSpinSlow 2.6s linear infinite;
+}
+.bioc-pulse {
+  animation: biocGentlePulse 2s ease-in-out infinite;
+}
+.bioc-paused * {
+  animation-play-state: paused !important;
+}

@@ -25,6 +25,7 @@ import { getQuestionsByIds, getQuestionsByModule } from '@/data/pastPapers';
 import { ModuleVisualizerSwitch } from '@/components/visualizers/ModuleVisualizerSwitch';
 import { RichGlossaryText } from '@/components/RichGlossaryText';
 import { VisualFormulaCard } from '@/components/VisualFormulaCard';
+import { LOVisualBox } from '@/components/lo-visuals/LOVisualBox';
 import { QuestionCard } from '@/components/QuestionCard';
 import { useStudyProgress } from '@/hooks/useStudyProgress';
 
@@ -100,6 +101,9 @@ function LearningOutcomeCard({
             <RichGlossaryText text={lo.zeroPrereqIntuition} />
           </div>
         </div>
+
+        {/* Step 1.5: Dedicated Inline Visual Diagram for This Exact LO */}
+        <LOVisualBox loId={lo.id} loCode={lo.code} />
 
         {/* Step 2: Structured Revision Notes */}
         <div className="space-y-4">
