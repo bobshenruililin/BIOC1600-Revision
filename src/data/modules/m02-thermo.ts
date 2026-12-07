@@ -306,6 +306,7 @@ export const module02Thermo: ModuleData = {
         ],
       },
       examTraps: [
+        'Past-Paper Triage (2019–2025): Do NOT memorize the exact decimal kJ/mol values—past papers always give ΔG°′ numbers in the stem! Only remember the 3-tier order (PEP / 1,3-BPG / PCr ABOVE ATP; G6P BELOW ATP) plus PEP = tautomerization.',
         'In glycolysis (Module 9), Step 7 (1,3-BPG → 3-PG) and Step 10 (PEP → Pyruvate) are the two substrate-level phosphorylation steps precisely because BOTH sit ABOVE ATP on this staircase!',
       ],
       memoryHook: 'PEP (−62, tautomer) > 1,3-BPG (−49) > PCr (−43) > ATP (−30.5) > G6P (−14).',

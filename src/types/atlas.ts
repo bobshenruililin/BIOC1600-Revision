@@ -124,6 +124,7 @@ export interface ExamRunRecord {
 
 export interface StudyProgress {
   completedLOs: Record<string, boolean>;
+  masteredMemoryCards: Record<string, boolean>;
   attempts: Record<string, QuestionAttempt>;
   bookmarks: Record<string, boolean>;
   drillsSolved: number;

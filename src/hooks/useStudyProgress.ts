@@ -7,6 +7,7 @@ const STORAGE_KEY = 'bioc1600-atlas-progress-v1';
 
 const DEFAULT_PROGRESS: StudyProgress = {
   completedLOs: {},
+  masteredMemoryCards: {},
   attempts: {},
   bookmarks: {},
   drillsSolved: 0,
@@ -22,6 +23,7 @@ function loadProgress(): StudyProgress {
     const parsed = JSON.parse(raw) as Partial<StudyProgress>;
     return {
       completedLOs: parsed.completedLOs ?? {},
+      masteredMemoryCards: parsed.masteredMemoryCards ?? {},
       attempts: parsed.attempts ?? {},
       bookmarks: parsed.bookmarks ?? {},
       drillsSolved: typeof parsed.drillsSolved === 'number' ? parsed.drillsSolved : 0,
@@ -77,6 +79,19 @@ export function useStudyProgress() {
         completedLOs: {
           ...prev.completedLOs,
           [loId]: !prev.completedLOs[loId],
+        },
+      }));
+    },
+    [persist]
+  );
+
+  const toggleMemoryCard = useCallback(
+    (cardId: string) => {
+      persist((prev) => ({
+        ...prev,
+        masteredMemoryCards: {
+          ...prev.masteredMemoryCards,
+          [cardId]: !prev.masteredMemoryCards[cardId],
         },
       }));
     },
@@ -154,6 +169,7 @@ export function useStudyProgress() {
     progress,
     hydrated,
     toggleLO,
+    toggleMemoryCard,
     recordAnswer,
     toggleBookmark,
     recordDrill,

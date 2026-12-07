@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   BookMarked,
   BookOpen,
+  Brain,
   Calculator,
   ClipboardCheck,
   Compass,
@@ -18,10 +19,11 @@ import { useStudyProgress } from '@/hooks/useStudyProgress';
 const NAV_ITEMS = [
   { href: '/', label: 'Atlas Home', icon: Compass },
   { href: '/module/atoms-bonds', label: '10 Modules', icon: BookOpen, matchPrefix: '/module' },
+  { href: '/memory', label: 'Memory Vault', icon: Brain },
   { href: '/drills', label: 'Calc Drills', icon: Calculator },
-  { href: '/exam', label: 'Past Papers & Exam', icon: ClipboardCheck },
+  { href: '/exam', label: 'Past Papers', icon: ClipboardCheck },
   { href: '/glossary', label: 'Glossary', icon: BookMarked },
-  { href: '/reference', label: 'Formula Sheet', icon: FileSpreadsheet },
+  { href: '/reference', label: 'Formulas', icon: FileSpreadsheet },
 ];
 
 export function Navbar() {

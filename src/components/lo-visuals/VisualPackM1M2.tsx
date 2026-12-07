@@ -1,6 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import {
+  ATPStudioVisual,
+  PhosphorylWaterfallVisual,
+  PhosphorylTransferVisual,
+} from './ATPInteractiveVisuals';
 
 // ===== MODULE 1 VISUALS =====
 function M1LO1() {
@@ -349,84 +354,6 @@ function M2LO5() {
   );
 }
 
-function M2LO6() {
-  return (
-    <svg viewBox="0 0 540 124" className="w-full h-auto" role="img" aria-label="Why ATP hydrolysis releases 30.5 kJ per mol">
-      <text x="12" y="18" fill="#126d5f" fontSize="11" fontWeight="700">WHY ATP RELEASES −30.5 kJ/mol (IT IS NOT A “MAGIC BOND” — IT’S 4 STABILITY GAINS!)</text>
-      {/* ATP molecule */}
-      <rect x="14" y="34" width="66" height="44" rx="8" fill="#2d5986" />
-      <text x="47" y="60" textAnchor="middle" fill="white" fontSize="11" fontWeight="700">Adenosine</text>
-      {[96, 134, 172].map((cx, i) => (
-        <g key={cx}>
-          <line x1={cx - 16} y1="56" x2={cx - 12} y2="56" stroke="#16333a" strokeWidth="2.5" />
-          <circle cx={cx} cy="56" r="14" fill={i === 2 ? '#b85828' : '#126d5f'} />
-          <text x={cx} y="60" textAnchor="middle" fill="white" fontSize="10.5" fontWeight="700">P⁻</text>
-        </g>
-      ))}
-      <text x="134" y="94" textAnchor="middle" fill="#9b3a24" fontSize="10" fontWeight="700">4 crowded negative charges repel!</text>
-      <text x="210" y="61" fill="#16333a" fontSize="16" fontWeight="700">→</text>
-      {/* 4 drivers */}
-      {[
-        { t: '1. Charge Repulsion Relief', d: 'Separates crowded − charges', y: 32 },
-        { t: '2. Resonance of Free Pi', d: 'Pi spreads electrons over 4 Os', y: 56 },
-        { t: '3. Better Water Solvation', d: 'ADP + Pi hydrate more easily', y: 80 },
-        { t: '4. Ionization of ADP + H⁺', d: 'Releases H⁺ at pH 7', y: 104 },
-      ].map((r) => (
-        <g key={r.t}>
-          <rect x="234" y={r.y - 12} width="296" height="20" rx="5" fill="#ecf4f0" />
-          <text x="242" y={r.y + 2} fill="#126d5f" fontSize="10.5" fontWeight="700">{r.t}:</text>
-          <text x="392" y={r.y + 2} fill="#16333a" fontSize="10">{r.d}</text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-function M2LO7() {
-  const rows = [
-    { name: 'PEP (Glycolysis Step 10)', val: -61.9, w: 96, col: '#b85828' },
-    { name: '1,3-BPG (Glycolysis Step 7)', val: -49.3, w: 78, col: '#c46f2b' },
-    { name: 'Phosphocreatine (Muscle)', val: -43.0, w: 68, col: '#2d5986' },
-    { name: 'ATP → ADP + Pi (MIDDLEMAN!)', val: -30.5, w: 50, col: '#126d5f' },
-    { name: 'Glucose 6-phosphate (Low)', val: -13.8, w: 24, col: '#7a8a8e' },
-  ];
-  return (
-    <div className="space-y-1.5">
-      <div className="text-[11px] font-bold uppercase tracking-wider text-[#126d5f]">
-        Phosphoryl Transfer Waterfall (Higher Donors Hand Phosphate Downhill to Make ATP!)
-      </div>
-      {rows.map((r) => (
-        <div key={r.name} className="grid grid-cols-12 items-center gap-2 text-xs">
-          <div className="col-span-5 font-semibold text-[#16333a] truncate">{r.name}</div>
-          <div className="col-span-5 h-4 rounded-full bg-[#efeadd] overflow-hidden">
-            <div className="h-full rounded-full" style={{ width: `${r.w}%`, backgroundColor: r.col }} />
-          </div>
-          <div className="col-span-2 text-right font-code font-bold" style={{ color: r.col }}>{r.val} kJ</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function M2LO8() {
-  return (
-    <svg viewBox="0 0 540 105" className="w-full h-auto" role="img" aria-label="ATP powers reactions via covalent phosphoryl group transfer">
-      <rect x="10" y="20" width="146" height="62" rx="10" fill="#fbf0e1" stroke="#e6c7a1" />
-      <text x="83" y="44" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">1. Low-Energy Target</text>
-      <text x="83" y="64" textAnchor="middle" fill="#16333a" fontSize="11">Glutamate + ATP</text>
-      <line x1="160" y1="51" x2="192" y2="51" stroke="#16333a" strokeWidth="2.5" className="bioc-flow" />
-      <rect x="196" y="20" width="152" height="62" rx="10" fill="#eaf0f7" stroke="#2d5986" strokeWidth="1.8" />
-      <text x="272" y="44" textAnchor="middle" fill="#2d5986" fontSize="11" fontWeight="700">2. Phosphorylated Intermediate</text>
-      <text x="272" y="64" textAnchor="middle" fill="#16333a" fontSize="10.5">Glutamyl-P (Activated!) + ADP</text>
-      <line x1="352" y1="51" x2="384" y2="51" stroke="#16333a" strokeWidth="2.5" className="bioc-flow" />
-      <rect x="388" y="20" width="142" height="62" rx="10" fill="#ecf4f0" stroke="#126d5f" strokeWidth="1.8" />
-      <text x="459" y="44" textAnchor="middle" fill="#126d5f" fontSize="11" fontWeight="700">3. NH₃ Attacks!</text>
-      <text x="459" y="64" textAnchor="middle" fill="#16333a" fontSize="11">Glutamine + Pi ✓</text>
-      <text x="270" y="98" textAnchor="middle" fill="#50686d" fontSize="10">ATP does NOT just release heat — it covalently transfers a phosphoryl group to create a high-energy intermediate!</text>
-    </svg>
-  );
-}
-
 function M2LO9() {
   const [atpOn, setAtpOn] = useState(true);
   return (
@@ -464,9 +391,9 @@ export function renderM1M2Visual(loId: string) {
     case 'm2-lo3': return <M2LO3 />;
     case 'm2-lo4': return <M2LO4 />;
     case 'm2-lo5': return <M2LO5 />;
-    case 'm2-lo6': return <M2LO6 />;
-    case 'm2-lo7': return <M2LO7 />;
-    case 'm2-lo8': return <M2LO8 />;
+    case 'm2-lo6': return <ATPStudioVisual />;
+    case 'm2-lo7': return <PhosphorylWaterfallVisual />;
+    case 'm2-lo8': return <PhosphorylTransferVisual />;
     case 'm2-lo9': return <M2LO9 />;
     default: return null;
   }

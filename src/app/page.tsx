@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BookOpen,
+  Brain,
   Calculator,
   ClipboardCheck,
   BookMarked,
@@ -57,6 +58,13 @@ export default function HomePage() {
                 <BookOpen className="w-4 h-4" />
                 <span>Start Module 1 From Scratch</span>
                 <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/memory"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ecf4f0] hover:bg-[#dceee6] text-[#126d5f] border border-[#b8d8cc] text-sm font-semibold transition-colors"
+              >
+                <Brain className="w-4 h-4" />
+                <span>Memory Vault &amp; Mnemonics</span>
               </Link>
               <Link
                 href="/exam"
