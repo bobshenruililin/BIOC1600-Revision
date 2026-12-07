@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   Flame,
   FileSpreadsheet,
+  Layers,
 } from 'lucide-react';
 import { MODULES, ALL_LEARNING_OUTCOMES, TRACK_META } from '@/data/modules';
 import { ALL_QUESTIONS, getQuestionsByModule } from '@/data/pastPapers';
@@ -65,6 +66,13 @@ export default function HomePage() {
               >
                 <Brain className="w-4 h-4" />
                 <span>Memory Vault &amp; Mnemonics</span>
+              </Link>
+              <Link
+                href="/flashcards"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#eaf0f7] hover:bg-[#dce7f3] text-[#2d5986] border border-[#c7d8ea] text-sm font-semibold transition-colors"
+              >
+                <Layers className="w-4 h-4" />
+                <span>85 Spaced-Rep Flashcards</span>
               </Link>
               <Link
                 href="/exam"

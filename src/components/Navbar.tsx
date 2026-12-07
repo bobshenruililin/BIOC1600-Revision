@@ -10,6 +10,7 @@ import {
   ClipboardCheck,
   Compass,
   FileSpreadsheet,
+  Layers,
   Menu,
   X,
 } from 'lucide-react';
@@ -17,10 +18,11 @@ import { useState } from 'react';
 import { useStudyProgress } from '@/hooks/useStudyProgress';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Atlas Home', icon: Compass },
-  { href: '/module/atoms-bonds', label: '10 Modules', icon: BookOpen, matchPrefix: '/module' },
+  { href: '/', label: 'Home', icon: Compass },
+  { href: '/module/atoms-bonds', label: 'Modules', icon: BookOpen, matchPrefix: '/module' },
   { href: '/memory', label: 'Memory Vault', icon: Brain },
-  { href: '/drills', label: 'Calc Drills', icon: Calculator },
+  { href: '/flashcards', label: 'Flashcards', icon: Layers },
+  { href: '/drills', label: 'Drills', icon: Calculator },
   { href: '/exam', label: 'Past Papers', icon: ClipboardCheck },
   { href: '/glossary', label: 'Glossary', icon: BookMarked },
   { href: '/reference', label: 'Formulas', icon: FileSpreadsheet },
@@ -54,20 +56,20 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5">
           {NAV_ITEMS.map(({ href, label, icon: Icon, matchPrefix }) => {
             const active = isActive(href, matchPrefix);
             return (
               <Link
                 key={href}
                 href={href}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap ${
                   active
                     ? 'bg-[#16333a] text-[#fffefa]'
                     : 'text-[#16333a] hover:bg-[#ecf4f0]'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{label}</span>
               </Link>
             );
@@ -89,7 +91,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden p-2 rounded-lg border border-[#dcd5c5] text-[#16333a] hover:bg-[#ecf4f0]"
+          className="lg:hidden p-2 rounded-lg border border-[#dcd5c5] text-[#16333a] hover:bg-[#ecf4f0]"
           aria-label="Toggle navigation menu"
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -97,7 +99,7 @@ export function Navbar() {
       </div>
 
       {open ? (
-        <div className="md:hidden border-t border-[#dcd5c5] bg-[#fffefa] px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-[#dcd5c5] bg-[#fffefa] px-4 py-3 space-y-1">
           {NAV_ITEMS.map(({ href, label, icon: Icon, matchPrefix }) => {
             const active = isActive(href, matchPrefix);
             return (

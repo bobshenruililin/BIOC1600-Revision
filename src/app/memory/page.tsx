@@ -10,6 +10,7 @@ import {
   Circle,
   Eye,
   EyeOff,
+  Layers,
   Lightbulb,
   MessageCircleHeart,
   Sparkles,
@@ -309,6 +310,14 @@ export default function MemoryVaultPage() {
             >
               {unmasteredOnly ? 'Showing Unmastered Only' : 'Filter: Unmastered Only'}
             </button>
+
+            <Link
+              href="/flashcards"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#16333a] hover:bg-[#126d5f] text-white transition-colors"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>Drill in Flashcards</span>
+            </Link>
           </div>
         </div>
       </section>
