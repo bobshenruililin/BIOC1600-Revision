@@ -105,6 +105,17 @@ export const module10Labs: ModuleData = {
           ['3. Extension', '72°C (middle plateau)', 'Taq polymerase actively adds dNTPs 5′→3′ to build new DNA strands'],
         ],
       },
+      workedExample: {
+        title: 'PCR Exponential Strand vs. Duplex Math (2020 Q30 & 2021 Q45)',
+        problem: 'You begin PCR with 1 single double-stranded DNA molecule (2 original strands). After (A) 1 cycle and (B) 2 cycles, how many dsDNA duplexes, total single strands, and NEW strands exist?',
+        steps: [
+          'Start (Cycle 0): 1 dsDNA duplex = 2 original single strands.',
+          '(A) After Cycle 1: Each original strand serves as a template → 2 NEW strands are synthesized! Total = 2 duplexes (2¹) = 4 total single strands (2²)!',
+          '(B) After Cycle 2: All 4 strands get copied → 4 duplexes (2²) = 8 total single strands (2³) = 6 newly synthesized strands!',
+        ],
+        answer: '(A) Cycle 1: 2 duplexes / 4 total strands (2 new)  |  (B) Cycle 2: 4 duplexes / 8 total strands',
+        takeaway: 'Read the exact noun in the stem! Duplexes = 2ⁿ; Total single strands = 2ⁿ⁺¹; New strands in Cycle 1 = 2!',
+      },
       examTraps: [
         '2025 Q13: *Taq* polymerase is actively involved during **Extension at 72°C** (NOT 95°C denaturation, NOT 55°C annealing!).',
         '2024 Q15: On the temperature-vs-time PCR graph, (i)=25°C start, (ii)=95°C denaturation, **(iii)=50°C primer annealing**, (iv)=72°C extension!',
@@ -165,6 +176,17 @@ export const module10Labs: ModuleData = {
           ['Sandwich ELISA plate coating', 'Coated with UNCONJUGATED capture antibody (2022 Q47, 2021 Q49)'],
           ['Substrate / Chromogen (TMB)', 'Converted by HRP enzyme into visible blue pigment whose color intensity gives the signal (2023 Q49, 2022 Q49)'],
         ],
+      },
+      workedExample: {
+        title: 'Troubleshooting ELISA Controls & Reading Standard Curves (2025 Q15–16 & 2020 Q35)',
+        problem: '(A) A student skips the BSA/Tween-20 blocking step in an Indirect ELISA and sees bright blue color in the negative control well (no antigen). Why? (B) On a quantitative standard curve, a 1:10 diluted patient serum reads OD = 0.80, matching 15 ng/mL on the curve. What is the original undiluted concentration?',
+        steps: [
+          '(A) Without blocking, bare polystyrene plastic non-specifically adsorbs the 1° Ab or HRP-2° Ab directly onto the well wall → HRP still turns TMB blue even with ZERO antigen → FALSE POSITIVE!',
+          '(B1) Read directly across from OD = 0.80 to the standard curve → diluted well concentration = 15 ng/mL.',
+          '(B2) Multiply back by the dilution factor (×10) to recover the original patient serum concentration: 15 ng/mL × 10 = 150 ng/mL!',
+        ],
+        answer: '(A) Non-specific antibody binding to unblocked plastic (False Positive)  |  (B) 150 ng/mL',
+        takeaway: 'Never confuse Blocking (stops plastic sticking) with Washing (rinses free liquid Ab), and ALWAYS multiply standard-curve readings back by the dilution factor!',
       },
       examTraps: [
         '2025 Q15: Blocking prevents **non-specific binding of antibodies to the wells** (washing removes unbound antibodies—don’t swap blocking and washing!).',

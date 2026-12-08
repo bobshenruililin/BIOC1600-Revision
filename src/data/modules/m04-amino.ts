@@ -71,6 +71,17 @@ export const module04Amino: ModuleData = {
           body: '• 21st amino acid: Selenocysteine (selenium replaces sulfur in cysteine; protects against oxidative damage).\n• 22nd amino acid: Pyrrolysine (in methane-producing archaea/bacteria).\n• Post-translational modification: 4-Hydroxyproline (found in collagen triple helix) is modified FROM proline AFTER translation (2025 Q32!).',
         },
       ],
+      workedExample: {
+        title: 'Spotting an α-Amino Acid in Skeletal Diagrams (2024 Q1)',
+        problem: 'Given skeletal drawings of GABA, β-alanine, Lysine (2 amino groups), and a carboxylic acid with –NH₂ on C3, which one is a standard α-amino acid?',
+        steps: [
+          'Step 1 — Locate the –COOH (or –COO⁻) carbon (C1).',
+          'Step 2 — Step ONE carbon over to the α-carbon (C2 / Cα).',
+          'Step 3 — Check whether an –NH₂ (or –NH₃⁺) is bonded DIRECTLY to that exact Cα! Lysine has an extra –NH₂ at C6, BUT it ALSO has an –NH₂ directly on Cα → YES, Lysine is an α-amino acid! (β-alanine has –NH₂ on C3; GABA has –NH₂ on C4.)',
+        ],
+        answer: 'Lysine (only structure with –NH₂ directly attached to Cα)',
+        takeaway: 'Don’t get distracted by extra side-chain amino groups—just step 1 carbon away from –COOH and look for –NH₂!',
+      },
       examTraps: [
         '2024 Q1 / 2021 Q1: To spot an α-amino acid in a skeletal drawing, find the –CO₂H group, step to the VERY FIRST carbon next to it (Cα), and check if –NH₂ is directly attached there! (Lysine has TWO –NH₂ groups, one on Cα and one at the end—it IS an α-amino acid!)',
         'Hydroxyproline is NOT encoded by its own codon—it is made by modifying proline AFTER translation (requires Vitamin C).',
@@ -91,8 +102,12 @@ export const module04Amino: ModuleData = {
           body: '• Nonpolar hydrophobic (9): Gly (G, smallest/achiral), Ala (A), Val (V), Leu (L), Ile (I, 2 chiral centers), Met (M, sulfur thioether, no S–S), Pro (P, rigid ring → kinks helices), Phe (F, aromatic), Trp (W, bulky aromatic, UV 280 nm).\n• Polar uncharged (6): Ser (S, –OH), Thr (T, –OH, 2 chiral centers), Tyr (Y, aromatic –OH), Asn (N, amide), Gln (Q, amide), Cys (C, thiol –SH → forms covalent disulfide S–S bonds!).\n• Negatively charged / Acidic (2): Asp (D, pKR ~3.9), Glu (E, pKR ~4.25).\n• Positively charged / Basic (3): Lys (K, pKR ~10.5), Arg (R, pKR ~12.5), His (H, pKR ~6.0, physiological buffer).',
         },
         {
+          heading: 'Sound-Alike Tricks for the 9 Weird 1-Letter Codes (Mutation Decoding!)',
+          body: '11 amino acids simply use their first letter (A, C, G, H, I, L, M, P, S, T, V). Only **9** need a memory hook—and these exact 9 show up in mutation questions like **R190S** (2021 Q16) and **D416G** (2020 Q1):\n• **D** = aspar**D**ic (−1) · **E** = glutam**E**te (−1, 1 carbon longer than D)\n• **K** = Lysine (+1, sits right next to L in the alphabet!) · **R** = a**R**ginine (+1)\n• **N** = asparagi**N**e · **Q** = **Q**-tamine (Gln)\n• **F** = **F**enylalanine · **Y** = t**Y**rosine · **W** = t**W**iptophan (bulky double ring looks like a W!).',
+        },
+        {
           heading: 'Titration Curves, Isoelectric Point (pI) & Net Charge',
-          body: 'Never average all three pKa values! • Neutral R-group: pI = (pK₁ + pK₂)/2 (Gly = 5.97). • Acidic (Asp, Glu): average the TWO LOWEST pKas → Glu = (2.19 + 4.25)/2 = 3.22. • Basic (His, Lys, Arg): average the TWO HIGHEST pKas → His = (6.00 + 9.17)/2 = 7.59.',
+          body: 'Never average all three pKa values! Track the net charge as pH climbs from pH 1 → pH 13 across each pKa checkpoint:\n• **Neutral R-group:** (+1) —[pK₁]→ **(0)** —[pK₂]→ (−1) ⇒ pI = (pK₁ + pK₂)/2 (Gly = 5.97).\n• **Acidic (Asp, Glu):** (+1) —[pK₁]→ **(0)** —[pKR]→ (−1) —[pK₂]→ (−2) ⇒ average the **TWO LOWEST** pKas: Glu = (2.19 + 4.25)/2 = **3.22**.\n• **Basic (His, Lys, Arg):** (+2) —[pK₁]→ (+1) —[pKR]→ **(0)** —[pK₂]→ (−1) ⇒ average the **TWO HIGHEST** pKas: His = (6.00 + 9.17)/2 = **7.59**; Lys = (8.95 + 10.53)/2 = **9.74**.',
           formula: 'Acidic pI = (pK₁ + pKR)/2   |   Basic pI = (pKR + pK₂)/2',
         },
         {
@@ -115,15 +130,16 @@ export const module04Amino: ModuleData = {
         ],
       },
       workedExample: {
-        title: 'Net Charge of Peptide S-T-R-E-E-T at pH 7 (2020 Q40)',
-        problem: 'Predict the net charge of the hexapeptide Ser-Thr-Arg-Glu-Glu-Thr at neutral pH 7.0.',
+        title: 'Two Guaranteed Exam Calculations: Glutamate pI (2025 Q22) & Peptide S-T-R-E-E-T Net Charge (2020 Q40)',
+        problem: '(A) Glutamate has pK₁ = 2.19, pKR = 4.25, pK₂ = 9.67. Find its pI and its charge at pH 4.25. (B) Predict the net charge of hexapeptide S-T-R-E-E-T at pH 7.0.',
         steps: [
-          'Free N-terminus (–NH₃⁺) = +1; Free C-terminus (–COO⁻) = −1 → termini cancel to 0!',
-          'Scan side chains: S (0), T (0), R (+1, basic Arg), E (−1, acidic Glu), E (−1, acidic Glu), T (0).',
-          'Sum all charges: 0 + 0 + 0 + 1 − 1 − 1 + 0 = −1.',
+          '(A1) Trace Glu net charge across pKas: below 2.19 = +1; between 2.19 & 4.25 = 0 (zwitterion!); between 4.25 & 9.67 = −1; above 9.67 = −2.',
+          '(A2) Average the TWO pKas surrounding the ZERO-charge form: pI = (2.19 + 4.25) / 2 = 3.22! (At pH = 4.25 = pKR, half of Glu is 0 and half is −1 → average net charge = −0.5!)',
+          '(B1) For S-T-R-E-E-T at pH 7: N-term (+1) and C-term (−1) cancel to 0!',
+          '(B2) Scan R-groups: S(0), T(0), R(+1), E(−1), E(−1), T(0) → +1 − 2 = −1!',
         ],
-        answer: '−1 (Option B)',
-        takeaway: 'At pH 7, N-terminus (+1) and C-terminus (−1) cancel—just count (K + R) minus (D + E)!',
+        answer: '(A) pI = 3.22; charge at pH 4.25 = −0.5  |  (B) Net charge of S-T-R-E-E-T = −1',
+        takeaway: 'For pI, ALWAYS trace +1 → 0 → −1 first so you average the exact two pKas flanking 0! For peptide charge at pH 7, simply count (#K + #R) − (#D + #E)!',
       },
       examTraps: [
         '2025 Q22 / 2024 Q11 / 2023 Q10: Don’t average all three pKas of Glutamate (that gives the trap distractor 5.37!). Average only the two acidic pKas: (2.19 + 4.25)/2 = 3.22.',
@@ -150,6 +166,17 @@ export const module04Amino: ModuleData = {
           body: '19 of 20 standard amino acids are chiral (Glycine has two H’s → achiral). Ribosomes build ALL natural proteins exclusively from L-amino acids. Small amounts of D-amino acids are made by racemase enzymes—most famously **D-Serine**, which acts as a neurotransmitter in the human brain (tested in 2022 Q2 and 2024 Q2!).',
         },
       ],
+      workedExample: {
+        title: 'Assigning L vs. D Using Both Fischer & 3D CORN Rules (2021 Q7)',
+        problem: 'In a 3D tetrahedral drawing of Alanine, the tiny H points straight AWAY into the page (dashed bond), while –COO⁻ is at 12 o’clock, –CH₃ (R) is at 8 o’clock, and –NH₃⁺ is at 4 o’clock. Is this L-Alanine or D-Alanine?',
+        steps: [
+          'Step 1 — Confirm H points AWAY into the page (dashed bond). If H is in front, do the rule and flip your final answer!',
+          'Step 2 — Trace the letters CO → R → N around the clock face: 12 o’clock (–COO⁻) → 8 o’clock (–CH₃) → 4 o’clock (–NH₃⁺).',
+          'Step 3 — 12 → 8 → 4 moves COUNTERCLOCKWISE! By the CORN rule (H away), counterclockwise = L-amino acid (clockwise = D-amino acid)!',
+        ],
+        answer: 'L-Alanine (natural ribosomal protein form!)',
+        takeaway: 'Put H in back → spell CO → R → N: Counterclockwise = L (Life!); Clockwise = D!',
+      },
       examTraps: [
         'Guaranteed recall mark: “Which D-amino acid serves as a neurotransmitter in the human brain?” → D-Serine! (NOT D-Glutamate, NOT D-Proline).',
         'Glycine has NO L- or D-isomer because two identical H atoms attach to Cα.',

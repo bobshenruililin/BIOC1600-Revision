@@ -111,6 +111,17 @@ export const module09Metabolism: ModuleData = {
           ['ETC + Chemiosmosis', 'Inner mito membrane', '~26–32 ATP (H⁺ gradient)', 'Uses 10 NADH, 2 FADH₂ + O₂', '0 (makes H₂O)'],
         ],
       },
+      workedExample: {
+        title: 'TCA 1-Round Math (2024 Q32) & Broken PDH Phosphatase Reasoning (2025 Q44 & 2020 Q22)',
+        problem: '(A) How many NADH, FADH₂, GTP, and CO₂ are produced by ONE turn of the TCA cycle (1 Acetyl-CoA) vs. 1 full Glucose? (B) A patient has a loss-of-function mutation in PDH Phosphatase. What happens to PDH phosphorylation state and aerobic ATP yield?',
+        steps: [
+          '(A) Lock in the 3-1-1-2 phone number for 1 Acetyl-CoA: 3 NADH, 1 FADH₂, 1 GTP, 2 CO₂! For 1 full glucose (= 2 Acetyl-CoA), double every number: 6 NADH, 2 FADH₂, 2 GTP, 4 CO₂ (+ 2 NADH from glycolysis + 2 from PDH = 10 total NADH!).',
+          '(B1) Recall the golden PDH switch: PDH–P (Phosphorylated) = PARKED (OFF!); Dephosphorylated PDH = ON!',
+          '(B2) PDH Phosphatase normally REMOVES the phosphate to turn PDH ON. If the phosphatase is broken, PD kinase keeps PDH permanently phosphorylated (OFF) → LESS Acetyl-CoA enters TCA → LESS aerobic ATP production!',
+        ],
+        answer: '(A) 1 Acetyl-CoA = 3 NADH, 1 FADH₂, 1 GTP, 2 CO₂  |  (B) PDH stays phosphorylated (OFF) → lower Acetyl-CoA & energy',
+        takeaway: 'Always check “1 Acetyl-CoA (3-1-1-2)” vs “1 Glucose (double it)”, and remember P = PARKED on PDH!',
+      },
       examTraps: [
         '2025 Q44 & 2024 Q28 (PDH): **Phosphorylated = OFF (inactive)**; **Dephosphorylated = ON (active)**! Insulin activates PDH; **Glucagon indirectly INHIBITS PDH** (to save pyruvate for gluconeogenesis during fasting!).',
         '2024 Q32: Read carefully—it asks for **ONE round** of TCA (1 Acetyl-CoA) → **1 GTP, 2 CO₂, 1 FADH₂, 3 NADH** (NOT 2 rounds!).',
@@ -138,6 +149,16 @@ export const module09Metabolism: ModuleData = {
           formula: '2 Pyruvate + 4 ATP + 2 GTP + 2 NADH → Glucose + 4 ADP + 2 GDP + 6 Pi + 2 NAD⁺',
         },
       ],
+      workedExample: {
+        title: 'Spotting Gluconeogenesis Bypasses & Net Products (2024 Q29 & Q31)',
+        problem: '(A) Which enzyme set belongs ONLY to gluconeogenesis? (B) Identify the NET PRODUCTS (right side of arrow) when 2 Pyruvate are converted into 1 Glucose.',
+        steps: [
+          '(A) Reject ANY option containing Hexokinase, PFK-1, or Pyruvate Kinase (those are the 3 irreversible glycolysis gates!). Select ONLY the 4 bypasses: Pyruvate carboxylase + PEPCK (bypass Step 10), Fructose 1,6-bisphosphatase (bypass Step 3), and Glucose 6-phosphatase (bypass Step 1)!',
+          '(B) Building glucose uphill COSTS 4 ATP, 2 GTP, and 2 NADH (left-hand inputs) — so the right-hand NET PRODUCTS are 1 Glucose + 4 ADP + 2 GDP + 6 Pi + 2 NAD⁺!',
+        ],
+        answer: '(A) PC, PEPCK, F1,6-BPase, G6Pase  |  (B) 1 Glucose, 4 ADP, 2 GDP, 6 Pi, 2 NAD⁺',
+        takeaway: 'Phosphatases & carboxylases = Gluconeogenesis! And carefully distinguish what is SPENT (ATP/GTP/NADH) vs. PRODUCED (ADP/GDP/NAD⁺)!',
+      },
       examTraps: [
         '2024 Q29 TRAP: Watch “net PRODUCTS” vs. “inputs” of gluconeogenesis! Gluconeogenesis CONSUMES 4 ATP, 2 GTP, 2 NADH and PRODUCES **1 glucose, 4 ADP, 2 GDP, 2 NAD⁺** (Option A, NOT B)!',
         '2024 Q31: Unique gluconeogenesis enzymes = **Glucose 6-phosphatase, Fructose 1,6-bisphosphatase, PEP carboxykinase, Pyruvate carboxylase** (all 4!). Reject any option containing PFK-1 or Hexokinase!',
@@ -174,6 +195,18 @@ export const module09Metabolism: ModuleData = {
           ['Toxicity risk', 'HIGH — causes hypervitaminosis (e.g. Vit A!)', 'Rare (exceptions: very high B3 & B6)'],
           ['Deficiency onset', 'Slower (weeks, due to body stores)', 'Faster (~1–3 days, needs regular intake)'],
         ],
+      },
+      workedExample: {
+        title: '3-Second Vitamin Triage (2025 Q42, 2024 Q19 & 2023 Q32)',
+        problem: 'From the list [Vitamin A, Vitamin C, Vitamin E, Vitamin K, Folate (B9)], answer instantly: (1) Which enters the hepatic portal vein directly? (2) Which risks hypervitaminosis toxicity? (3) Which prevents neural tube defects?',
+        steps: [
+          'Step 1 — Split into 2 buckets immediately: Fat-Soluble = A, D, E, K (Lymph/Chylomicrons, Stored, Toxic); Water-Soluble = B-complex & C (Portal vein, Urine, Rare toxicity).',
+          'Step 2 — Portal vein direct blood absorption = Water-Soluble → Vitamin C (2023 Q32) & Folate!',
+          'Step 3 — Hypervitaminosis toxicity = Fat-Soluble stored in liver → Vitamin A (2024 Q19)!',
+          'Step 4 — Neural Tube Defects (spina bifida in pregnancy) → Folate / Vitamin B9 (“B9 = Baby’s Spine”, 2025 Q42)!',
+        ],
+        answer: '(1) Vitamin C / Folate (Water-Soluble)  |  (2) Vitamin A (Fat-Soluble)  |  (3) Folate (B9)',
+        takeaway: 'Simply knowing ADEK = Fat (Lymph + Toxic) vs. B/C = Water (Portal vein + Urine) solves 90% of BIOC1600 vitamin MCQs on sight!',
       },
       examTraps: [
         '2025 Q42: **Folate (Vitamin B9)** deficiency → neural tube defects during pregnancy!',

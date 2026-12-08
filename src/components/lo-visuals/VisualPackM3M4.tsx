@@ -196,91 +196,6 @@ function M3LO7() {
   );
 }
 
-// ===== MODULE 4 VISUALS =====
-function M4LO1() {
-  return (
-    <svg viewBox="0 0 540 130" className="w-full h-auto" role="img" aria-label="Alpha amino acid zwitterion anatomy">
-      <text x="12" y="18" fill="#2d5986" fontSize="11.5" fontWeight="700">ZWITTERION AT pH 7: BOTH PROTON DONOR (–NH₃⁺) &amp; ACCEPTOR (–COO⁻) — 2024 Q1 &amp; Q5!</text>
-      <g transform="translate(270,74)">
-        <line x1="-88" y1="0" x2="88" y2="0" stroke="#16333a" strokeWidth="3.5" />
-        <line x1="0" y1="-42" x2="0" y2="38" stroke="#16333a" strokeWidth="3.5" />
-        {/* C-alpha */}
-        <circle cx="0" cy="0" r="16" fill="#16333a" />
-        <text x="0" y="5" textAnchor="middle" fill="white" fontSize="12" fontWeight="700">Cα</text>
-        {/* Left NH3+ */}
-        <rect x="-195" y="-18" width="110" height="36" rx="8" fill="#eaf0f7" stroke="#2d5986" strokeWidth="2" />
-        <text x="-140" y="5" textAnchor="middle" fill="#2d5986" fontSize="12" fontWeight="700">⁺H₃N (Donor)</text>
-        {/* Right COO- */}
-        <rect x="85" y="-18" width="118" height="36" rx="8" fill="#fbe9e4" stroke="#b85828" strokeWidth="2" />
-        <text x="144" y="5" textAnchor="middle" fill="#b85828" fontSize="12" fontWeight="700">COO⁻ (Acceptor)</text>
-        {/* Top H */}
-        <circle cx="0" cy="-42" r="11" fill="#faf7f0" stroke="#50686d" strokeWidth="1.5" />
-        <text x="0" y="-38" textAnchor="middle" fill="#16333a" fontSize="11" fontWeight="700">H</text>
-        {/* Bottom R */}
-        <rect x="-64" y="28" width="128" height="24" rx="6" fill="#ecf4f0" stroke="#126d5f" strokeWidth="1.8" />
-        <text x="0" y="44" textAnchor="middle" fill="#126d5f" fontSize="11" fontWeight="700">R Side Chain (Unique!)</text>
-      </g>
-    </svg>
-  );
-}
-
-function M4LO2() {
-  const [fam, setFam] = useState<'np' | 'arom' | 'pol' | 'acid' | 'base'>('acid');
-  const groups = {
-    np: { lbl: 'Nonpolar Hydrophobic', list: 'G, A, V, L, I, M, P', tip: 'Bury inside globular cores & transmembrane helices! Gly = achiral; Pro = rigid ring kink; Ile & Thr = 2 chiral centers!', col: '#b85828' },
-    arom: { lbl: 'Aromatic Rings', list: 'F (Phe), Y (Tyr), W (Trp)', tip: 'Absorb UV at 280 nm! PKU (2025 Q31): unable to convert Phe → Tyr!', col: '#7c4b3a' },
-    pol: { lbl: 'Polar Uncharged', list: 'S, T, C, N, Q', tip: 'Form H-bonds on protein surfaces. Ser/Thr = O-linked sugars; Asn = N-linked sugars; Cys = covalent S–S disulfide bridges!', col: '#126d5f' },
-    acid: { lbl: 'Acidic (−1 at pH 7)', list: 'D (Asp), E (Glu)', tip: 'Negatively charged! D416G mutation (2020 Q1) → reduced negative charge. Glu pI = 3.22!', col: '#9b3a24' },
-    base: { lbl: 'Basic (+1 at pH 7)', list: 'K (Lys), R (Arg), H (His)', tip: 'Positively charged (His pK_R=6.0 buffers physiological pH!). R190S mutation (2021 Q16) → reduced positive charge!', col: '#2d5986' },
-  }[fam];
-  return (
-    <div className="space-y-2.5">
-      <div className="flex flex-wrap gap-1.5">
-        {(['np', 'arom', 'pol', 'acid', 'base'] as const).map((k) => (
-          <button key={k} type="button" onClick={() => setFam(k)} className={`px-2.5 py-1 rounded-md text-xs font-bold border cursor-pointer ${fam === k ? 'bg-[#16333a] text-white border-[#16333a]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
-            {k === 'np' ? 'Nonpolar' : k === 'arom' ? 'Aromatic' : k === 'pol' ? 'Polar (0)' : k === 'acid' ? 'Acidic (−)' : 'Basic (+)'}
-          </button>
-        ))}
-      </div>
-      <div className="rounded-lg bg-white border-l-4 p-3 text-xs space-y-1" style={{ borderLeftColor: groups.col }}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <strong style={{ color: groups.col }}>{groups.lbl}</strong>
-          <span className="font-code font-bold text-[#16333a]">{groups.list}</span>
-        </div>
-        <div className="text-[#2c464c] leading-relaxed">{groups.tip}</div>
-      </div>
-    </div>
-  );
-}
-
-function M4LO3() {
-  return (
-    <svg viewBox="0 0 540 124" className="w-full h-auto" role="img" aria-label="CORN rule for L vs D amino acids">
-      <text x="12" y="18" fill="#2d5986" fontSize="11.5" fontWeight="700">THE CORN RULE (LOOK DOWN Cα → H): CLOCKWISE = L-ISOMER (ALL PROTEINS!)</text>
-      {/* Left: L-isomer */}
-      <g transform="translate(135,76)">
-        <circle cx="0" cy="0" r="34" fill="#ecf4f0" stroke="#126d5f" strokeWidth="2" />
-        <text x="0" y="-20" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">CO</text>
-        <text x="24" y="14" textAnchor="middle" fill="#126d5f" fontSize="11" fontWeight="700">R</text>
-        <text x="-24" y="14" textAnchor="middle" fill="#2d5986" fontSize="11" fontWeight="700">N</text>
-        <text x="0" y="5" textAnchor="middle" fill="#126d5f" fontSize="16" fontWeight="700">↻</text>
-        <text x="0" y="46" textAnchor="middle" fill="#126d5f" fontSize="10.5" fontWeight="700">L-Amino Acid (Clockwise CORN)</text>
-      </g>
-      <line x1="270" y1="26" x2="270" y2="118" stroke="#b85828" strokeWidth="2" strokeDasharray="5 4" />
-      <text x="270" y="74" textAnchor="middle" fill="#b85828" fontSize="10" fontWeight="700">MIRROR</text>
-      {/* Right: D-isomer */}
-      <g transform="translate(405,76)">
-        <circle cx="0" cy="0" r="34" fill="#fbf0e1" stroke="#b85828" strokeWidth="2" />
-        <text x="0" y="-20" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">CO</text>
-        <text x="-24" y="14" textAnchor="middle" fill="#126d5f" fontSize="11" fontWeight="700">R</text>
-        <text x="24" y="14" textAnchor="middle" fill="#2d5986" fontSize="11" fontWeight="700">N</text>
-        <text x="0" y="5" textAnchor="middle" fill="#b85828" fontSize="16" fontWeight="700">↺</text>
-        <text x="0" y="46" textAnchor="middle" fill="#b85828" fontSize="10.5" fontWeight="700">D-Isomer (2024 Q2: D-Serine in brain!)</text>
-      </g>
-    </svg>
-  );
-}
-
 export function renderM3M4Visual(loId: string) {
   switch (loId) {
     case 'm3-lo1': return <M3LO1 />;
@@ -290,9 +205,6 @@ export function renderM3M4Visual(loId: string) {
     case 'm3-lo5': return <M3LO5 />;
     case 'm3-lo6': return <M3LO6 />;
     case 'm3-lo7': return <M3LO7 />;
-    case 'm4-lo1': return <M4LO1 />;
-    case 'm4-lo2': return <M4LO2 />;
-    case 'm4-lo3': return <M4LO3 />;
     default: return null;
   }
 }

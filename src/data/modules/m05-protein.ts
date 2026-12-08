@@ -67,6 +67,16 @@ export const module05Protein: ModuleData = {
           body: 'A motif (helix-turn-helix, β-hairpin, Greek key, β-α-β, zinc finger) is a small recognizable pattern that is NOT stable by itself. When motifs pack into a compact, independently folding functional unit, they form a domain.',
         },
       ],
+      workedExample: {
+        title: 'Counting Peptide Bonds & Identifying Structural Levels (2022 Q5 & 2021 Q27)',
+        problem: '(A) How many peptide bonds link a linear octapeptide (8 residues)? (B) Hemoglobin is built from two α-chains and two β-chains (α₂β₂). What highest level of structure does this describe?',
+        steps: [
+          '(A) Imagine 8 train cars connected by couplers: every linear chain of n amino acids always has (n − 1) peptide bonds → 8 − 1 = 7 peptide bonds!',
+          '(B) Because hemoglobin combines FOUR separate polypeptide chains (subunits) into one functional complex, it exhibits 4° QUATERNARY structure. (By contrast, single-chain Myoglobin stops at 3° tertiary structure!)',
+        ],
+        answer: '(A) 7 peptide bonds  |  (B) Quaternary (4°) structure',
+        takeaway: 'Linear peptide bonds = n − 1 (never n!); Quaternary (4°) ALWAYS requires ≥ 2 separate polypeptide chains.',
+      },
       examTraps: [
         'A functional single-chain protein (like myoglobin or GFP) has 1°, 2°, and 3° structure—it does NOT have quaternary structure!',
         'Count peptide bonds carefully: a chain of n amino acids has (n − 1) peptide bonds (e.g., 8 amino acids = 7 peptide bonds, 2022 Q5).',
@@ -116,6 +126,17 @@ export const module05Protein: ModuleData = {
           body: 'Step 1: Look at the central overlapping circles to see which bond you are looking down! N in front of Cα = **φ (phi)**! Cα in front of C′ = **ψ (psi)**!\nStep 2: Find the sign: rotating from the FRONT bond to the BACK bond **clockwise = positive (+)**; **counterclockwise = negative (−)**!',
         },
       ],
+      workedExample: {
+        title: 'Decoding a Newman Projection in 10 Seconds (2025 Q21 & 2024 Q4)',
+        problem: 'A Newman projection looks down the N → Cα bond (N atom in front, Cα circle behind). The front C′ bond points straight up (12 o’clock), and the back C′ bond points to roughly 7:30 (130° counterclockwise from front). Identify the torsion angle name and signed value.',
+        steps: [
+          'Step 1 — Identify the axis bond: looking down N → Cα ALWAYS defines φ (phi)! (If Cα were in front of C′, it would be ψ!)',
+          'Step 2 — Locate the two main-chain reference bonds: front C′ (12 o’clock) → back C′ (~7:30).',
+          'Step 3 — Check rotation direction from FRONT to BACK: moving from 12 o’clock to 7:30 goes COUNTERCLOCKWISE → negative sign (−)!',
+        ],
+        answer: 'φ = −130° (2025 Q21 exact logic; in 2024 Q4, looking down Cα → C′ gave ψ = −130°!)',
+        takeaway: 'Two-step reflex: (1) N–Cα = φ, Cα–C′ = ψ; (2) Front → Back Clockwise = +, Counterclockwise = −!',
+      },
       examTraps: [
         'In 2025 Q21, the Newman projection looks down N→Cα (= φ) and rotates counterclockwise from front C′ to back C′ by 130° → φ = −130°!',
         'In 2024 Q4, the Newman projection looks down Cα→C′ (= ψ) and rotates counterclockwise from front N to back N by 130° → ψ = −130°!',
@@ -199,6 +220,17 @@ export const module05Protein: ModuleData = {
           ['Disfavored / Breakers', 'Proline (ring/no H), Glycine (flexible)', 'Proline disrupts strand geometry', 'Bulky steric clashes at pos 3 (Type II)'],
         ],
       },
+      workedExample: {
+        title: 'Mastering All 3 Helix Calculations (2025 Q29, 2024 Q3 & 2022 Q8)',
+        problem: '(A) How many turns are in a 36-residue α-helix and how long is it? (B) In α-helix ALAKEKLAQKEKLSC, which residue’s N–H H-bonds to the C=O of residue 4 (K)? (C) How many backbone H-bonds exist in a 9-residue 3₁₀-helix?',
+        steps: [
+          '(A) Turns = n / 3.6 = 36 / 3.6 = 10 turns! Length = 36 × 1.5 Å = 54 Å (or 10 turns × 5.4 Å/turn = 54 Å!).',
+          '(B) α-helix always links C=O(i) → N–H(i + 4): residue 4 (K) + 4 = residue 8! Count letters: 1:A 2:L 3:A 4:K 5:E 6:K 7:L 8:A → Alanine (A8)!',
+          '(C) TRAP WATCH (2025 Q29!): A 3₁₀-helix bonds i → i + 3 (NOT i + 4!), so H-bonds = n − 3 = 9 − 3 = 6 H-bonds!',
+        ],
+        answer: '(A) 10 turns (54 Å)  |  (B) Ala-8 (A)  |  (C) 6 H-bonds (3₁₀-helix uses n − 3!)',
+        takeaway: 'Always verify whether the prompt says α-helix (n − 4) or 3₁₀-helix (n − 3), and remember 3.6 × 1.5 = 5.4 Å!',
+      },
       examTraps: [
         '2025 Q29: Watch carefully! It asks for a **3₁₀-helix** (NOT an α-helix!) of 9 residues: 3₁₀ bonds i to i+3, so 9 − 3 = 6 H-bonds!',
         '2025 Q30: Type I β-turn = Pro at position 2 (Asp-**Pro**-Ser-Gly). Don’t pick Pro at position 3!',
@@ -224,6 +256,17 @@ export const module05Protein: ModuleData = {
           body: 'A single-pass transmembrane α-helix has ~20 consecutive hydrophobic residues (positive Kyte–Doolittle: L, I, V, F, A, M) flanked by hydrophilic loops facing water (2024 Q6, 2022 Q4). Multi-strand β-barrels like **VDAC** form aqueous pores in the outer mitochondrial membrane.',
         },
       ],
+      workedExample: {
+        title: 'Reading a Kyte–Doolittle Hydropathy Plot (2024 Q6)',
+        problem: 'A membrane protein’s Kyte–Doolittle plot stays mostly negative (−1 to −3), except for ONE broad plateau above +2.0 stretching from residue 42 to residue 62. What structural feature sits at residues 42–62?',
+        steps: [
+          'Step 1 — Check the sign: Positive Kyte–Doolittle (> +1.6) = strongly HYDROPHOBIC (water-hating / lipid-loving) residues like I, V, L, F, M, A.',
+          'Step 2 — Check the span length: 62 − 42 = 20 residues. In an α-helix (1.5 Å/residue), 20 × 1.5 Å = 30 Å — the EXACT thickness of a phospholipid bilayer’s oily core!',
+          'Step 3 — Count peaks: 1 broad positive peak of ~20 residues = a single-pass transmembrane α-helix! (7 such peaks = a 7-TM GPCR!)',
+        ],
+        answer: 'A single transmembrane α-helix spanning the hydrophobic membrane core',
+        takeaway: 'Positive K&D peak (~20 residues wide) = 30 Å oily transmembrane α-helix!',
+      },
       examTraps: [
         '2024 Q16 shows the repeating chemical structure of Gly–Pro–Hydroxyproline → immediately recognize it as Collagen (“A triple-helical fibrous protein”, NOT an α-helix or hair coiled coil!).',
       ],

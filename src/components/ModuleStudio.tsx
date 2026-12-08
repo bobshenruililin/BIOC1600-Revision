@@ -18,9 +18,12 @@ import {
   ArrowLeft,
   Eye,
   GraduationCap,
+  PlayCircle,
+  ExternalLink,
 } from 'lucide-react';
 import type { ModuleData, LearningOutcome } from '@/types/atlas';
 import { MODULES, TRACK_META } from '@/data/modules';
+import { MODULE_VIDEOS } from '@/data/moduleVideos';
 import { getQuestionsByIds, getQuestionsByModule } from '@/data/pastPapers';
 import { ModuleVisualizerSwitch } from '@/components/visualizers/ModuleVisualizerSwitch';
 import { RichGlossaryText } from '@/components/RichGlossaryText';
@@ -485,6 +488,46 @@ export function ModuleStudio({ moduleData }: { moduleData: ModuleData }) {
                 </div>
               </div>
             </section>
+
+            {/* Curated Video Companions (Modules 4–10) */}
+            {MODULE_VIDEOS[moduleData.slug]?.length ? (
+              <section className="bg-[#fffefa] border border-[#dcd5c5] rounded-2xl p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2d5986]">
+                    <PlayCircle className="w-4 h-4" />
+                    <span>Watch First · Curated Visual Video Companions</span>
+                  </div>
+                  <span className="text-[11px] text-[#50686d]">
+                    Watch at 1.25–1.5× to build the mental movie, then drill below!
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {MODULE_VIDEOS[moduleData.slug].map((v) => (
+                    <a
+                      key={v.title}
+                      href={v.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group rounded-xl bg-[#faf7f0] hover:bg-[#eaf0f7] border border-[#e5dfd0] hover:border-[#2d5986] p-3.5 flex flex-col justify-between gap-2 transition-colors"
+                    >
+                      <div className="space-y-1">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#2d5986]">
+                          {v.channel}
+                        </div>
+                        <div className="font-editorial font-semibold text-sm text-[#16333a] group-hover:text-[#2d5986] leading-snug">
+                          {v.title}
+                        </div>
+                        <p className="text-xs text-[#50686d] leading-relaxed">{v.focus}</p>
+                      </div>
+                      <div className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2d5986]">
+                        <span>Open on YouTube</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
             {/* Every Learning Objective Card */}
             {moduleData.learningOutcomes.map((lo) => (

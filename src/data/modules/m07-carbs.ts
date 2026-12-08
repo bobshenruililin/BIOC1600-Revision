@@ -83,6 +83,18 @@ export const module07Carbs: ModuleData = {
           ['α-D-Glucose & β-D-Glucose', 'Differ ONLY at anomeric carbon C1', 'Anomers (interconvert via mutarotation)'],
         ],
       },
+      workedExample: {
+        title: 'Cyclic Chiral Centers (2025 Q33 & 2024 Q21) + D→L Enantiomer Mirror Flip (2025 Q34)',
+        problem: '(A) Count the chiral centers in cyclic D-mannose (aldohexose pyranose) vs. cyclic D-fructose (ketohexose furanose). (B) D-Fructose has Fischer –OH positions C3=Left, C4=Right, C5=Right. What are the –OH positions of its enantiomer L-Fructose?',
+        steps: [
+          '(A1) Skip every –CH₂OH carbon (two identical H atoms = achiral!). Cyclic D-mannose has 6 carbons minus ONE –CH₂OH (C6) → 5 chiral centers (C1–C5)!',
+          '(A2) Cyclic D-fructose has 6 carbons minus TWO –CH₂OH groups (C1 and C6) → 4 chiral centers (C2–C5)!',
+          '(B1) An enantiomer is the EXACT mirror image: keep the ketone C=O at C2 (reject any aldehyde CHO distractor!).',
+          '(B2) Flip EVERY SINGLE chiral carbon left ↔ right: C3 (Left→Right), C4 (Right→Left), C5 (Right→Left) → [R, L, L]!',
+        ],
+        answer: '(A) Cyclic Mannose = 5; Cyclic Fructose = 4  |  (B) L-Fructose = C2 ketone with [R, L, L]',
+        takeaway: 'Ring closure adds +1 chiral carbon (skip –CH₂OH!). Enantiomers ALWAYS flip EVERY chiral carbon (never just C5!).',
+      },
       examTraps: [
         '2025 Q34 vs. 2024 Q22: Enantiomer of D-fructose (C3: L, C4: R, C5: R) MUST still be a KETOSE (C=O at C2, reject CHO!) with ALL three chiral centers flipped (C3: R, C4: L, C5: L)!',
         '2025 Q37: Watch the ring size! “alpha-pyranose” MUST be a 6-membered hexagon (5C + 1O, eliminating 5-membered furanoses A & B) with the anomeric –OH pointing DOWN (Option C)!',
@@ -123,6 +135,17 @@ export const module07Carbs: ModuleData = {
           ['Cellulose', 'D-Glucose', 'β(1→4) linear', 'Plant cell walls (H-bonded fibrils)'],
           ['Chitin', 'GlcNAc', 'β(1→4) linear', 'Exoskeletons & fungi (deacetylate → chitosan)'],
         ],
+      },
+      workedExample: {
+        title: 'Spotting the Non-Reducing Disaccharide From Ring Drawings (2025 Q36 & 2024 Q24)',
+        problem: 'You are shown 4 unfamiliar disaccharide ring structures and asked: “Which one is a NON-REDUCING sugar?” How do you solve it in 5 seconds without knowing their names?',
+        steps: [
+          'Step 1 — Point to the RING OXYGEN (O) inside Ring 1, then touch the carbon clockwise next to it (that’s Anomeric Carbon #1). Check: is it bonded to the glycosidic bridge or a free –OH?',
+          'Step 2 — Point to the RING OXYGEN (O) inside Ring 2 and touch its Anomeric Carbon #2 (bonded to TWO oxygens!).',
+          'Step 3 — If EITHER ring still has a FREE anomeric –OH (like Maltose α1→4 or Lactose β1→4), it can open → REDUCING. If BOTH rings connect through their anomeric carbons head-to-head (like Trehalose 1↔1 or Sucrose 1↔2), ZERO free anomeric –OH remains → NON-REDUCING!',
+        ],
+        answer: 'The structure linking BOTH anomeric carbons head-to-head (Trehalose α1↔α1 or Sucrose α1↔β2)',
+        takeaway: 'Never panic over unfamiliar ring drawings: find the ring O in each ring → inspect the carbon bonded to 2 oxygens → no free –OH on EITHER = Non-Reducing!',
       },
       examTraps: [
         '2025 Q36 & 2024 Q24: To spot the NON-REDUCING disaccharide in 4 ring drawings, find the ring oxygen (O) in EACH ring and check the carbon immediately beside it (anomeric C). If BOTH rings join head-to-head through their anomeric carbons (like Trehalose 1↔1 or Sucrose 1↔2), there is NO free anomeric –OH → NON-REDUCING!',

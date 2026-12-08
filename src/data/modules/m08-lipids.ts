@@ -122,6 +122,18 @@ export const module08Lipids: ModuleData = {
           ['EPA', '20:5(Δ⁵,⁸,¹¹,¹⁴,¹⁷)', 'ω-3', 'From ALA / fish oil (2024 Q18)'],
         ],
       },
+      workedExample: {
+        title: 'Decoding Any Skeletal Fatty Acid in 15 Seconds (2025 Q40 & 2024 Q18)',
+        problem: 'A skeletal drawing shows an 18-carbon fatty acid with 3 cis double bonds starting at carbons 9, 12, and 15 (counting COOH as C1). Write its shorthand Δ notation, ω family, and full IUPAC name.',
+        steps: [
+          'Step 1 — Count ALL carbons starting at –COOH = C1 → 18 carbons (= octadeca-).',
+          'Step 2 — Count C=C double bonds = 3 (-trienoic), all bent in cis geometry → Δ⁹,¹²,¹⁵ → shorthand 18:3 (Δ⁹,¹²,¹⁵)!',
+          'Step 3 — Find the ω family using our 1-second formula: ω = Total C − Highest Δ = 18 − 15 = 3 → ω-3 essential fatty acid (α-Linolenic acid, ALA)!',
+          'Step 4 — Assemble the IUPAC name: all cis-9,12,15-octadecatrienoic acid!',
+        ],
+        answer: '18:3(Δ⁹,¹²,¹⁵) · ω-3 · all cis-9,12,15-octadecatrienoic acid (ALA)',
+        takeaway: 'ALWAYS count –COOH as C1! Then check ω = Total C − Last Δ (and double-check ArachidONic 20:4 vs. ArachIDic 20:0!).',
+      },
       examTraps: [
         '2024 Q17 CLASSIC TRAP: **Arachidic acid (20:0)** is a saturated non-essential fat; **Arachidonic acid (20:4 ω-6)** is the essential PUFA!',
         '2025 Q40: α-linolenic acid has **18 carbons (octadeca-)** and **3 cis double bonds (-trienoic)** at **9, 12, 15** → `all cis-9,12,15-octadecatrienoic acid` (Option C)!',
@@ -151,6 +163,16 @@ export const module08Lipids: ModuleData = {
           body: '• **Bile acids** (cholesterol derivatives, e.g. taurocholic acid): amphipathic detergents that **emulsify** dietary fats into tiny droplets/micelles for pancreatic lipase.\n• **Vitamin D / Calcitriol (2023 Q30, 2022 Q30!)**: Skin converts **7-dehydrocholesterol** + **UVB light** → Vitamin D₃ (cholecalciferol) → Liver hydroxylates to 25(OH)D → Kidney hydroxylates to active **1α,25-dihydroxyvitamin D₃ (calcitriol)**, which regulates Ca²⁺ uptake in intestine, kidney & bone (deficiency → rickets!).',
         },
       ],
+      workedExample: {
+        title: 'Dissecting Lipid Functions: TAG Lipolysis (2024 Q20) & PAF Trap (2024 Q26)',
+        problem: '(A) Lipase hydrolyzes a triacylglycerol during fasting—which product can enter glycolysis directly? (B) Which statement about Platelet-Activating Factor (PAF) is TRUE: ester lipid, anti-inflammatory, secreted by RBCs, or ether phospholipid?',
+        steps: [
+          '(A) Lipase cleaves 3 ester bonds to yield 3 Fatty Acids + 1 Glycerol. Fatty acids convert to Acetyl-CoA (cannot enter glycolysis or make net glucose), whereas 3-carbon GLYCEROL converts to DHAP and jumps straight into glycolysis!',
+          '(B) Eliminate the 3 classic PAF traps: PAF is an ETHER lipid at C1 (NOT ester!), is PRO-inflammatory (NOT anti-inflammatory!), and is secreted by WBCs/platelets/endothelial cells (NOT RBCs!) → it IS an ether phospholipid!',
+        ],
+        answer: '(A) Glycerol (via DHAP)  |  (B) PAF is an ether phospholipid',
+        takeaway: 'Remember two unique lipid facts: ONLY Glycerol from TAGs enters glycolysis, and PAF is the famous ETHER phospholipid!',
+      },
       examTraps: [
         '2024 Q26 (PAF): PAF IS a phospholipid (Option B), is PRO-inflammatory (NOT anti-inflammatory!), is an **ETHER** lipid (NOT ester!), and is secreted by WBCs/platelets/endothelial cells (NOT RBCs!).',
         '2024 Q20: **Lipase** catalyzes triacylglycerol hydrolysis (releases glycerol + 3 fatty acids). And **glycerol** (NOT acetyl-CoA!) is the TAG hydrolysis product that enters glycolysis (2020 Q26)!',

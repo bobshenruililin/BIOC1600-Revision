@@ -108,6 +108,18 @@ export const module06Nucleic: ModuleData = {
           ['bp per Turn', '~11 bp', '~10.5 bp (exam: ~10)', '12 bp'],
         ],
       },
+      workedExample: {
+        title: 'Chargaff’s Rule (2025 Q27) & Circular Supercoiling Lk = Tw + Wr (2023 Q15)',
+        problem: '(A) A double-stranded DNA genome contains 30% Thymine (T). What is its % Guanine (G)? (B) A 5,000 bp circular B-DNA plasmid (10 bp/turn) has Lk = 480. How many base pairs can be unwound before positive supercoils appear?',
+        steps: [
+          '(A1) In dsDNA, %A = %T = 30%, so %A + %T = 60%.',
+          '(A2) The remaining 40% splits equally between G and C → %G = 20%! (Fast shortcut: %G = 50% − %T = 50% − 30% = 20%!)',
+          '(B1) Find relaxed Twist: Tw₀ = 5,000 bp ÷ 10 bp/turn = 500 turns. Initial Writhe: Wr = Lk − Tw = 480 − 500 = −20 (20 negative supercoils!).',
+          '(B2) Unwinding reduces Tw while Lk stays locked at 480! Dropping Tw from 500 → 480 unwinds 20 turns (= 20 × 10 = 200 bp) and brings Wr to 0. Unwinding any further makes Wr > 0!',
+        ],
+        answer: '(A) 20% Guanine  |  (B) 200 base pairs',
+        takeaway: 'Chargaff shortcut: %G = 50% − %A (or %T). Supercoiling: No cut = Lk stays constant, so negative Wr counts how many turns can freely unwind!',
+      },
       examTraps: [
         '2025 Q26: Look at the adenine drawing—its 6-membered ring hovers OVER the sugar ring = **syn conformation** → ONLY Z-DNA has syn purines!',
         '2024 Q9: A-DNA = C3′-endo; B-DNA = C2′-endo! Easy memory trick: alphabet A-B goes backwards with numbers 3-2 (A=3′, B=2′)!',
@@ -156,6 +168,17 @@ export const module06Nucleic: ModuleData = {
           body: '• tRNA carries its amino acid on the **3′-acceptor stem** and reads mRNA with its **anticodon loop** (D loop helps synthetase recognition; T loop helps ribosome binding).\n• Ribosome reads mRNA 5′→3′ and builds protein **N-terminus → C-terminus** across three slots: **A** (Arrival of new aminoacyl-tRNA) → **P** (Peptide chain held, **peptidyl transferase** forms peptide bond) → **E** (Exit of empty tRNA).',
         },
       ],
+      workedExample: {
+        title: 'Matching mRNA to Its Antiparallel DNA Template Strand (2025 Q17)',
+        problem: 'An mRNA segment reads 5′-AGCGACCACUUGGGC-3′. Write the complementary DNA template strand in the 3′→5′ direction.',
+        steps: [
+          'Step 1 — Write 3′ directly underneath 5′ on the left, and 5′ underneath 3′ on the right (already antiparallel—do NOT reverse the string!).',
+          'Step 2 — Pair every mRNA letter straight down into DNA (remember DNA uses T, NEVER U!): A→T, G→C, C→G, U→A.',
+          'Step 3 — Pair letter-by-letter: 5′-AGC GAC CAC UUG GGC-3′ → 3′-TCG CTG GTG AAC CCG-5′!',
+        ],
+        answer: '3′-TCGCTGGTGAACCCG-5′',
+        takeaway: 'Check the 3′/5′ labels on the MCQ choices FIRST! If 3′ is on the left, pair straight down; if 5′ is on the left, flip end-for-end!',
+      },
       examTraps: [
         '2025 Q17: Given 5′-RNA-3′, write the complementary DNA bases straight underneath with 3′ on left and 5′ on right, using T (never U)!',
         '2020 Q50: Because translation builds N→C, if you pulse-label dividing cells with radioactive amino acids, newly completed proteins are labelled near their **C-terminus** first!',
@@ -181,6 +204,18 @@ export const module06Nucleic: ModuleData = {
           body: 'Triplet (3 bases = 1 amino acid), non-overlapping, degenerate/redundant (multiple codons per amino acid), start = **AUG (Met)**, stops = **UAA, UAG, UGA** (nearly universal, with 4 minor differences in mitochondrial DNA).',
         },
       ],
+      workedExample: {
+        title: 'The 4-Year Repeat tRNA Anticodon Double-Flip (2023 Q14, 2022 Q13, 2021 Q11)',
+        problem: 'A tRNA carries the anticodon 5′-CAU-3′. Which amino acid does it deliver to the ribosome?',
+        steps: [
+          'Step 1 — NEVER look up 5′-CAU-3′ (His) or 5′-GUA-3′ (Val) directly in the codon table!',
+          'Step 2 — Pair antiparallel underneath: tRNA 5′-C A U-3′ pairs with mRNA 3′-G U A-5′.',
+          'Step 3 — Reverse the mRNA so it reads 5′→3′ (table format): 5′-A U G-3′!',
+          'Step 4 — Look up 5′-AUG-3′ in the genetic code table → Methionine (Met, Start codon)!',
+        ],
+        answer: 'Methionine (Met · codon 5′-AUG-3′)',
+        takeaway: 'Codon tables ONLY accept 5′→3′ mRNA! Always pair antiparallel AND reverse to 5′→3′ before reading the table.',
+      },
       examTraps: [
         'HUGE TRAP: If tRNA anticodon is 5′-CAU-3′, DO NOT read it backwards as 5′-GUA-3′ (Val) or 5′-UAC-3′ (Tyr)! Pair antiparallel AND reverse: 5′-CAU-3′ ↔ 5′-AUG-3′ = Met!',
       ],
@@ -251,6 +286,17 @@ export const module06Nucleic: ModuleData = {
           body: '• A heterozygote (two different repeat lengths at one locus) shows **2 bands**; a homozygote shows **1 band**.\n• In paternity testing: EVERY band in the child MUST match either the mother OR the true biological father (subtract Mom’s band first; the remaining band(s) MUST be present in the biological father!).',
         },
       ],
+      workedExample: {
+        title: 'Solving an STR Paternity Gel in 3 Steps (2020 Q28)',
+        problem: 'At one STR locus, Mother shows bands at [600 bp, 400 bp] and Child shows bands at [600 bp, 250 bp]. Suspect Dad 1 has [600, 450], Dad 2 has [500, 250], Dad 3 has [400, 300]. Who is the biological father?',
+        steps: [
+          'Step 1 — Match & cross off Mother’s contribution in the Child: the 600 bp band matches Mother!',
+          'Step 2 — Isolate the Child’s leftover obligate paternal band: 250 bp MUST come from the biological father!',
+          'Step 3 — Scan the candidate fathers for 250 bp: ONLY Dad 2 carries the 250 bp allele (Dad 1 & Dad 3 are 100% excluded!).',
+        ],
+        answer: 'Dad 2 (only candidate carrying the child’s obligate 250 bp paternal allele)',
+        takeaway: 'Cross off Mom’s matching bands first—every remaining band in the child MUST exist in the biological father!',
+      },
       examTraps: [
         'PCR + gel electrophoresis detects **SIZE (length) differences** (great for STRs), NOT single-nucleotide substitutions that keep the fragment length identical!',
       ],

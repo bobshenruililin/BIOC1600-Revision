@@ -2,54 +2,214 @@
 
 import { useState } from 'react';
 
+// ============================================================================
+// LO 5.1: Interactive 1° -> 2° -> 3° -> 4° Hierarchy + Live (n - 1) Peptide Bond Counter
+// ============================================================================
 function M5LO1() {
+  const [lvl, setLvl] = useState<1 | 2 | 3 | 4>(1);
+  const [n, setN] = useState(8);
+
+  const INFO = {
+    1: { title: '1° Primary Structure — Linear Sequence (N → C)', bonds: 'Covalent PEPTIDE bonds (n − 1)', ex: 'Anfinsen proved 1° sequence encodes the entire 3D fold!', col: '#126d5f' },
+    2: { title: '2° Secondary Structure — Local Backbone Folds', bonds: 'BACKBONE H-bonds (C=O ··· H–N)', ex: 'α-helices, β-sheets & β-turns (side chains project outward!)', col: '#2d5986' },
+    3: { title: '3° Tertiary Structure — Full 3D Fold of ONE Chain', bonds: 'Hydrophobic core + H-bonds + Salt bridges + S–S', ex: 'Myoglobin & GFP stop at 3° (single polypeptide chain!)', col: '#b85828' },
+    4: { title: '4° Quaternary Structure — MULTIPLE Subunits (2021 Q27)', bonds: 'Non-covalent interfaces (+ optional inter-chain S–S)', ex: 'Hemoglobin (α₂β₂ = 4 chains), Antibodies, Collagen!', col: '#6b3fa0' },
+  }[lvl];
+
   return (
-    <svg viewBox="0 0 540 112" className="w-full h-auto" role="img" aria-label="Four levels of protein structure from primary to quaternary">
-      {[
-        { lvl: '1° Primary', sub: 'AA Sequence (Peptide)', x: 8, col: '#126d5f', icon: '●—●—●—●' },
-        { lvl: '2° Secondary', sub: 'α-Helix / β-Sheet (H-bond)', x: 142, col: '#2d5986', icon: '∿∿∿ / ⇄' },
-        { lvl: '3° Tertiary', sub: 'Full 3D Fold (1 chain)', x: 276, col: '#b85828', icon: '◎ Globule' },
-        { lvl: '4° Quaternary', sub: 'Multi-Subunit (2021 Q27)', x: 410, col: '#4a6b39', icon: '⬡⬡ (Hb α₂β₂)' },
-      ].map((s, i) => (
-        <g key={s.lvl} transform={`translate(${s.x},14)`}>
-          <rect width="122" height="84" rx="10" fill="#fffefa" stroke={s.col} strokeWidth="2" />
-          <text x="61" y="24" textAnchor="middle" fill={s.col} fontSize="11.5" fontWeight="700">{s.lvl}</text>
-          <text x="61" y="52" textAnchor="middle" fill="#16333a" fontSize="13" fontWeight="700">{s.icon}</text>
-          <text x="61" y="74" textAnchor="middle" fill="#50686d" fontSize="9.5" fontWeight="600">{s.sub}</text>
-          {i < 3 ? <text x="128" y="48" fill="#50686d" fontSize="14" fontWeight="700">→</text> : null}
-        </g>
-      ))}
-    </svg>
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap gap-1.5">
+          {([1, 2, 3, 4] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setLvl(k)}
+              className={`px-2.5 py-1.5 rounded-md font-bold border cursor-pointer ${
+                lvl === k ? 'bg-[#16333a] text-white border-[#16333a]' : 'bg-white text-[#16333a] border-[#dcd5c5]'
+              }`}
+            >
+              {k}° {k === 1 ? 'Primary' : k === 2 ? 'Secondary' : k === 3 ? 'Tertiary' : 'Quaternary'}
+            </button>
+          ))}
+        </div>
+        {lvl === 1 ? (
+          <label className="flex items-center gap-2 font-code font-bold text-[#126d5f] bg-white px-2.5 py-1 rounded border border-[#dcd5c5]">
+            <span>n = {n} AAs</span>
+            <input type="range" min={3} max={12} value={n} onChange={(e) => setN(Number(e.target.value))} className="w-20" />
+            <span>→ {n - 1} bonds!</span>
+          </label>
+        ) : null}
+      </div>
+
+      <svg viewBox="0 0 600 120" className="w-full min-w-[460px] h-auto" role="img" aria-label={`Interactive diagram of ${INFO.title}`}>
+        {lvl === 1 ? (
+          <g>
+            <text x="300" y="20" textAnchor="middle" fill="#126d5f" fontSize="12" fontWeight="700">
+              2022 Q5: {n} Amino Acids = {n - 1} Peptide Bonds (ALWAYS n − 1!)
+            </text>
+            {Array.from({ length: n }, (_, i) => {
+              const spacing = Math.min(48, 490 / n);
+              const startX = 300 - ((n - 1) * spacing) / 2;
+              const cx = startX + i * spacing;
+              return (
+                <g key={i}>
+                  {i < n - 1 ? (
+                    <line x1={cx + 12} y1="64" x2={cx + spacing - 12} y2="64" stroke="#b85828" strokeWidth="3.5" />
+                  ) : null}
+                  <circle cx={cx} cy="64" r="14" fill="#126d5f" />
+                  <text x={cx} y="68" textAnchor="middle" fill="white" fontSize="10.5" fontWeight="700">R{i + 1}</text>
+                </g>
+              );
+            })}
+            <text x="300" y="106" textAnchor="middle" fill="#50686d" fontSize="11.5" fontWeight="600">
+              N-terminus (⁺H₃N) ──────────────────────────────▶ C-terminus (COO⁻)
+            </text>
+          </g>
+        ) : lvl === 2 ? (
+          <g>
+            <rect x="20" y="14" width="265" height="92" rx="10" fill="#eaf0f7" stroke="#2d5986" strokeWidth="1.6" />
+            <text x="152" y="34" textAnchor="middle" fill="#2d5986" fontSize="12" fontWeight="700">α-Helix (Coiled Spring)</text>
+            <path d="M 52,66 Q 76,38 100,66 Q 124,94 148,66 Q 172,38 196,66 Q 220,94 244,66" fill="none" stroke="#2d5986" strokeWidth="3.2" />
+            <text x="152" y="96" textAnchor="middle" fill="#50686d" fontSize="10.5">Intra-chain backbone H-bonds (i → i+4)</text>
+
+            <rect x="310" y="14" width="270" height="92" rx="10" fill="#ecf4f0" stroke="#126d5f" strokeWidth="1.6" />
+            <text x="445" y="34" textAnchor="middle" fill="#126d5f" fontSize="12" fontWeight="700">β-Sheet (Pleated Strands)</text>
+            <line x1="344" y1="54" x2="546" y2="54" stroke="#126d5f" strokeWidth="4" />
+            <line x1="344" y1="78" x2="546" y2="78" stroke="#126d5f" strokeWidth="4" />
+            {[375, 425, 475, 520].map((x) => (
+              <line key={x} x1={x} y1="56" x2={x} y2="76" stroke="#b85828" strokeWidth="2" strokeDasharray="3 3" />
+            ))}
+            <text x="445" y="98" textAnchor="middle" fill="#50686d" fontSize="10.5">Inter-strand backbone H-bonds</text>
+          </g>
+        ) : lvl === 3 ? (
+          <g>
+            <circle cx="170" cy="60" r="46" fill="#fbf0e1" stroke="#b85828" strokeWidth="2.4" />
+            <circle cx="170" cy="60" r="24" fill="#b85828" fillOpacity="0.22" stroke="#b85828" strokeDasharray="4 3" />
+            <text x="170" y="64" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="800">Oily Core</text>
+            <text x="392" y="42" textAnchor="middle" fill="#b85828" fontSize="13" fontWeight="700">ONE Folded Polypeptide Chain</text>
+            <text x="392" y="66" textAnchor="middle" fill="#16333a" fontSize="11.5">Combines helices + sheets + loops into 3D active site</text>
+            <text x="392" y="88" textAnchor="middle" fill="#50686d" fontSize="11">Example: Myoglobin, GFP (No 4° structure!)</text>
+          </g>
+        ) : (
+          <g>
+            {[
+              { cx: 120, cy: 44, lbl: 'α₁', col: '#6b3fa0' },
+              { cx: 168, cy: 44, lbl: 'β₁', col: '#126d5f' },
+              { cx: 120, cy: 80, lbl: 'β₂', col: '#126d5f' },
+              { cx: 168, cy: 80, lbl: 'α₂', col: '#6b3fa0' },
+            ].map((s) => (
+              <g key={s.lbl}>
+                <circle cx={s.cx} cy={s.cy} r="22" fill={s.col} fillOpacity="0.18" stroke={s.col} strokeWidth="2.2" />
+                <text x={s.cx} y={s.cy + 4} textAnchor="middle" fill={s.col} fontSize="12" fontWeight="800">{s.lbl}</text>
+              </g>
+            ))}
+            <text x="396" y="42" textAnchor="middle" fill="#6b3fa0" fontSize="13" fontWeight="700">MULTIPLE Polypeptide Subunits (2021 Q27!)</text>
+            <text x="396" y="66" textAnchor="middle" fill="#16333a" fontSize="11.5">Hemoglobin = 4 separate chains (α₂β₂) working together</text>
+            <text x="396" y="88" textAnchor="middle" fill="#50686d" fontSize="11">Also: Antibodies (2H + 2L), Collagen (3 chains)</text>
+          </g>
+        )}
+      </svg>
+
+      <div className="rounded-lg bg-white border-l-4 px-3 py-2 text-xs text-[#16333a]" style={{ borderLeftColor: INFO.col }}>
+        <strong style={{ color: INFO.col }}>{INFO.title}:</strong> Held by <strong>{INFO.bonds}</strong>. {INFO.ex}
+      </div>
+    </div>
   );
 }
 
+// ============================================================================
+// LO 5.2: Interactive Trans (180°) vs. Proline Cis (0°) Resonance Peptide Bond
+// ============================================================================
 function M5LO2() {
+  const [conf, setConf] = useState<'trans' | 'cis'>('trans');
+  const cis = conf === 'cis';
+
   return (
-    <svg viewBox="0 0 540 120" className="w-full h-auto" role="img" aria-label="Resonance-stabilized planar trans peptide bond">
-      <text x="12" y="18" fill="#2d5986" fontSize="11.5" fontWeight="700">RESONANCE LOCKS 6 ATOMS INTO ONE FLAT TRANS PLANE (EXCEPT ~10% CIS PROLINE!)</text>
-      <rect x="64" y="30" width="268" height="66" rx="10" fill="#eaf0f7" stroke="#2d5986" strokeWidth="2" strokeDasharray="5 3" />
-      <text x="86" y="68" fill="#16333a" fontSize="12" fontWeight="700">Cα₁</text>
-      <line x1="110" y1="64" x2="146" y2="64" stroke="#16333a" strokeWidth="3" />
-      <text x="152" y="68" fill="#16333a" fontSize="12" fontWeight="700">C′</text>
-      <line x1="158" y1="53" x2="158" y2="38" stroke="#b85828" strokeWidth="2.5" />
-      <text x="154" y="34" fill="#b85828" fontSize="11.5" fontWeight="700">O</text>
-      <line x1="168" y1="62" x2="226" y2="62" stroke="#b85828" strokeWidth="3.5" />
-      <line x1="168" y1="67" x2="226" y2="67" stroke="#b85828" strokeWidth="1.8" strokeDasharray="4 3" />
-      <text x="197" y="54" textAnchor="middle" fill="#b85828" fontSize="10" fontWeight="700">40% π (ω=180°)</text>
-      <text x="232" y="68" fill="#2d5986" fontSize="12" fontWeight="700">N</text>
-      <line x1="238" y1="72" x2="238" y2="86" stroke="#2d5986" strokeWidth="2.5" />
-      <text x="234" y="94" fill="#2d5986" fontSize="11" fontWeight="700">H</text>
-      <line x1="246" y1="64" x2="284" y2="64" stroke="#16333a" strokeWidth="3" />
-      <text x="288" y="68" fill="#16333a" fontSize="12" fontWeight="700">Cα₂</text>
-      <rect x="348" y="30" width="182" height="66" rx="10" fill="#fbf0e1" stroke="#e6c7a1" />
-      <text x="439" y="50" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">Peptide Bond Count</text>
-      <text x="439" y="68" textAnchor="middle" fill="#16333a" fontSize="12" fontWeight="700">n residues → n − 1 bonds</text>
-      <text x="439" y="84" textAnchor="middle" fill="#50686d" fontSize="9.5">Cis exception: Proline (2023 Q2)</text>
-    </svg>
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex gap-1.5">
+          <button type="button" onClick={() => setConf('trans')} className={`px-2.5 py-1.5 rounded-md font-bold border cursor-pointer ${!cis ? 'bg-[#126d5f] text-white border-[#126d5f]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
+            Trans Peptide Bond (99.9% · ω = 180°)
+          </button>
+          <button type="button" onClick={() => setConf('cis')} className={`px-2.5 py-1.5 rounded-md font-bold border cursor-pointer ${cis ? 'bg-[#b85828] text-white border-[#b85828]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
+            Cis X–Proline Exception (~10% · ω = 0° · 2023 Q2!)
+          </button>
+        </div>
+        <span className="font-code font-bold text-[#2d5986]">~40% Double-Bond Resonance → Flat Plane!</span>
+      </div>
+
+      <svg viewBox="0 0 600 144" className="w-full min-w-[460px] h-auto" role="img" aria-label="Interactive trans vs cis proline planar peptide bond">
+        {/* Flat resonance plane rectangle */}
+        <rect x="64" y="20" width="320" height="106" rx="14" fill="#eaf0f7" fillOpacity="0.65" stroke="#2d5986" strokeWidth="1.8" strokeDasharray="5 4" />
+        <text x="224" y="138" textAnchor="middle" fill="#2d5986" fontSize="11" fontWeight="700">
+          All 6 atoms locked in ONE rigid plane (Peptidyl Transferase · 2024 Q14)
+        </text>
+
+        {/* Left C_alpha1 (always bottom-left) */}
+        <line x1="118" y1="92" x2="174" y2="70" stroke="#16333a" strokeWidth="3" />
+        <circle cx="110" cy="96" r="18" fill="#126d5f" />
+        <text x="110" y="100" textAnchor="middle" fill="white" fontSize="11.5" fontWeight="700">Cα₁</text>
+
+        {/* Carbonyl C'=O */}
+        <line x1="171" y1="54" x2="171" y2="34" stroke="#b85828" strokeWidth="2.4" />
+        <line x1="177" y1="54" x2="177" y2="34" stroke="#b85828" strokeWidth="2.4" />
+        <text x="174" y="29" textAnchor="middle" fill="#b85828" fontSize="12" fontWeight="800">O</text>
+        <circle cx="174" cy="70" r="14" fill="#16333a" />
+        <text x="174" y="74" textAnchor="middle" fill="white" fontSize="11.5" fontWeight="700">C′</text>
+
+        {/* Partial double C'-N peptide bond */}
+        <line x1="188" y1="67" x2="262" y2="67" stroke="#b85828" strokeWidth="3.6" />
+        <line x1="188" y1="73" x2="262" y2="73" stroke="#b85828" strokeWidth="2" strokeDasharray="5 3" className="bioc-flow" />
+        <text x="225" y="57" textAnchor="middle" fill="#b85828" fontSize="10.5" fontWeight="800">40% π</text>
+
+        {/* Amide N */}
+        <circle cx="276" cy="70" r="14" fill="#2d5986" />
+        <text x="276" y="74" textAnchor="middle" fill="white" fontSize="11.5" fontWeight="700">N</text>
+
+        {/* Right C_alpha2 swings between Top-Right (Trans) and Bottom-Right (Cis) */}
+        {!cis ? (
+          <g>
+            <line x1="276" y1="84" x2="276" y2="106" stroke="#2d5986" strokeWidth="2.4" />
+            <text x="276" y="118" textAnchor="middle" fill="#2d5986" fontSize="12" fontWeight="800">H</text>
+            <line x1="288" y1="64" x2="338" y2="42" stroke="#16333a" strokeWidth="3" />
+            <circle cx="346" cy="39" r="18" fill="#126d5f" />
+            <text x="346" y="43" textAnchor="middle" fill="white" fontSize="11.5" fontWeight="700">Cα₂</text>
+          </g>
+        ) : (
+          <g>
+            <line x1="276" y1="56" x2="276" y2="34" stroke="#b85828" strokeWidth="2.4" />
+            <text x="276" y="30" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="800">Cδ (Pro)</text>
+            <line x1="288" y1="76" x2="338" y2="96" stroke="#16333a" strokeWidth="3" />
+            <circle cx="346" cy="96" r="18" fill="#b85828" />
+            <text x="346" y="100" textAnchor="middle" fill="white" fontSize="11.5" fontWeight="700">Cα₂</text>
+            {/* Same-side proximity indicator */}
+            <path d="M 134,104 Q 228,122 322,104" fill="none" stroke="#9b3a24" strokeWidth="2" strokeDasharray="4 3" />
+          </g>
+        )}
+
+        {/* Right explanation box */}
+        <rect x="404" y="20" width="186" height="106" rx="10" fill={cis ? '#fbf0e1' : '#ecf4f0'} stroke={cis ? '#b85828' : '#126d5f'} strokeWidth="1.6" />
+        <text x="497" y="42" textAnchor="middle" fill={cis ? '#b85828' : '#126d5f'} fontSize="12" fontWeight="800">
+          {cis ? 'WHY ONLY PROLINE?' : 'WHY 99.9% TRANS?'}
+        </text>
+        <text x="497" y="64" textAnchor="middle" fill="#16333a" fontSize="11">
+          {cis ? 'Proline’s ring already sticks' : 'Cα₁ & Cα₂ stay on OPPOSITE'}
+        </text>
+        <text x="497" y="80" textAnchor="middle" fill="#16333a" fontSize="11">
+          {cis ? 'Cδ onto N → cis & trans clash' : 'sides → ZERO steric clash!'}
+        </text>
+        <text x="497" y="96" textAnchor="middle" fill={cis ? '#b85828' : '#126d5f'} fontSize="11" fontWeight="700">
+          {cis ? 'almost equally (~10% cis)!' : 'Bulkier R groups stay far apart.'}
+        </text>
+      </svg>
+    </div>
   );
 }
 
-// OUR LOVED DEMO #2 — Interactive 360° Newman Projection φ / ψ Dial!
+// ============================================================================
+// LO 5.3: Our Loved Interactive 360° Newman Projection φ / ψ Dial
+// ============================================================================
 function M5LO3() {
   const [bond, setBond] = useState<'phi' | 'psi'>('phi');
   const [deg, setDeg] = useState(-130);
@@ -71,14 +231,14 @@ function M5LO3() {
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex gap-1.5">
-          <button type="button" onClick={() => { setBond('phi'); setDeg(-130); }} className={`px-2.5 py-1 rounded font-bold border cursor-pointer ${bond === 'phi' ? 'bg-[#126d5f] text-white border-[#126d5f]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
+          <button type="button" onClick={() => { setBond('phi'); setDeg(-130); }} className={`px-2.5 py-1.5 rounded font-bold border cursor-pointer ${bond === 'phi' ? 'bg-[#126d5f] text-white border-[#126d5f]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
             Look down N → Cα (φ · 2025 Q21)
           </button>
-          <button type="button" onClick={() => { setBond('psi'); setDeg(-130); }} className={`px-2.5 py-1 rounded font-bold border cursor-pointer ${bond === 'psi' ? 'bg-[#2d5986] text-white border-[#2d5986]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
+          <button type="button" onClick={() => { setBond('psi'); setDeg(-130); }} className={`px-2.5 py-1.5 rounded font-bold border cursor-pointer ${bond === 'psi' ? 'bg-[#2d5986] text-white border-[#2d5986]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
             Look down Cα → C′ (ψ · 2024 Q4)
           </button>
         </div>
-        <button type="button" onClick={() => setDeg(0)} className="px-2 py-1 rounded bg-[#fbe9e4] text-[#9b3a24] font-bold cursor-pointer">
+        <button type="button" onClick={() => setDeg(0)} className="px-2.5 py-1 rounded bg-[#fbe9e4] text-[#9b3a24] font-bold cursor-pointer">
           Test Clash (0°)
         </button>
       </div>
@@ -116,138 +276,412 @@ function M5LO3() {
   );
 }
 
+// ============================================================================
+// LO 5.4: Interactive Clickable Ramachandran Plot Pin Inspector (2025 Q19!)
+// ============================================================================
+const RAMA_PINS = [
+  { id: 'alpha', lbl: 'Right α (−60°, −55°)', phi: -60, psi: -55, ok: true, note: 'ALLOWED ✓ (2025 Q19, 2023 Q8): Classic right-handed α-helix in lower-left quadrant!' },
+  { id: 'beta', lbl: 'β-Sheet (−135°, +135°)', phi: -135, psi: 135, ok: true, note: 'ALLOWED ✓: Antiparallel β-sheet sits cleanly in the upper-left quadrant!' },
+  { id: 'lalpha', lbl: 'Left α (+60°, +50°)', phi: 60, psi: 50, ok: true, note: 'GLYCINE ISLAND ✓ (2021 Q3): Only tiny Glycine (R = H) comfortably sits in left-handed helices!' },
+  { id: 'c00', lbl: 'Clash (0°, 0°)', phi: 0, psi: 0, ok: false, note: 'FORBIDDEN ✗ (2025 Q19): Severe backbone O···H atomic collision right at the origin!' },
+  { id: 'c0180', lbl: 'Clash (0°, 180°)', phi: 0, psi: 175, ok: false, note: 'FORBIDDEN ✗ (2025 Q19): Adjacent carbonyl oxygens (O···O) slam together!' },
+  { id: 'c1800', lbl: 'Clash (180°, 0°)', phi: -175, psi: 0, ok: false, note: 'FORBIDDEN ✗ (2025 Q19): Adjacent amide hydrogens (H···H) collide!' },
+];
+
 function M5LO4() {
+  const [pinId, setPinId] = useState('alpha');
+  const pin = RAMA_PINS.find((p) => p.id === pinId) ?? RAMA_PINS[0];
+  const px = 22 + ((pin.phi + 180) / 360) * 168;
+  const py = 12 + ((180 - pin.psi) / 360) * 140;
+
   return (
-    <svg viewBox="0 0 540 160" className="w-full h-auto" role="img" aria-label="Ramachandran plot allowed islands vs forbidden clashes">
-      {/* Mini 2D Ramachandran Quadrant Box */}
-      <g transform="translate(22,12)">
-        <rect width="160" height="130" fill="#fffefa" stroke="#16333a" strokeWidth="1.8" />
-        <line x1="80" y1="0" x2="80" y2="130" stroke="#b85828" strokeDasharray="3 3" />
-        <line x1="0" y1="65" x2="160" y2="65" stroke="#b85828" strokeDasharray="3 3" />
-        {/* Beta sheet island */}
-        <ellipse cx="32" cy="24" rx="22" ry="15" fill="#2d5986" fillOpacity="0.28" stroke="#2d5986" strokeWidth="1.6" />
-        <text x="32" y="27" textAnchor="middle" fill="#2d5986" fontSize="9.5" fontWeight="700">β-Sheet</text>
-        {/* Alpha helix island */}
-        <ellipse cx="48" cy="92" rx="18" ry="12" fill="#126d5f" fillOpacity="0.32" stroke="#126d5f" strokeWidth="1.6" />
-        <text x="48" y="95" textAnchor="middle" fill="#126d5f" fontSize="9.5" fontWeight="700">α-Helix</text>
-        {/* Left-handed Gly island */}
-        <ellipse cx="110" cy="42" rx="14" ry="10" fill="#4a6b39" fillOpacity="0.3" stroke="#4a6b39" strokeWidth="1.4" />
-        <text x="110" y="45" textAnchor="middle" fill="#4a6b39" fontSize="8.5" fontWeight="700">L-α (Gly)</text>
-        {/* Forbidden center dot */}
-        <circle cx="80" cy="65" r="5" fill="#b85828" />
-        <text x="80" y="144" textAnchor="middle" fill="#50686d" fontSize="9.5" fontWeight="700">−180° ──── φ ──── +180°</text>
-      </g>
-      <g transform="translate(204,16)" fontSize="11">
-        <text y="12" fill="#126d5f" fontWeight="700">• Right-handed α-Helix: (−60°, −50° to −60°) ✓ (2025 Q19)</text>
-        <text y="38" fill="#2d5986" fontWeight="700">• β-Sheets: Top-left (−120°, +120°) ✓</text>
-        <text y="64" fill="#9b3a24" fontWeight="700">• Forbidden (0°,0° / 0°,180° / 180°,0°): Severe clash ✗</text>
-        <text y="90" fill="#4a6b39" fontWeight="700">• Glycine (R = H): MOST allowed space (fits left-handed!)</text>
-        <text y="116" fill="#b85828" fontWeight="700">• Proline (cyclic ring): LEAST allowed space (φ locked!)</text>
-      </g>
-    </svg>
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap gap-1.5 text-xs">
+        {RAMA_PINS.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            onClick={() => setPinId(p.id)}
+            className={`px-2 py-1 rounded-md font-bold border cursor-pointer ${
+              pinId === p.id
+                ? p.ok
+                  ? 'bg-[#126d5f] text-white border-[#126d5f]'
+                  : 'bg-[#9b3a24] text-white border-[#9b3a24]'
+                : 'bg-white text-[#16333a] border-[#dcd5c5]'
+            }`}
+          >
+            {p.lbl}
+          </button>
+        ))}
+      </div>
+
+      <svg viewBox="0 0 560 172" className="w-full min-w-[440px] h-auto" role="img" aria-label="Interactive Ramachandran plot pin inspector">
+        <rect x="22" y="12" width="168" height="140" fill="#fffefa" stroke="#16333a" strokeWidth="1.8" />
+        <line x1="106" y1="12" x2="106" y2="152" stroke="#dcd5c5" strokeDasharray="3 3" />
+        <line x1="22" y1="82" x2="190" y2="82" stroke="#dcd5c5" strokeDasharray="3 3" />
+        {/* Allowed Islands (labels placed cleanly outside ovals so clickable pins never cover text!) */}
+        <ellipse cx="52" cy="36" rx="26" ry="18" fill="#2d5986" fillOpacity="0.25" stroke="#2d5986" strokeWidth="1.5" />
+        <text x="52" y="66" textAnchor="middle" fill="#2d5986" fontSize="10" fontWeight="700">β-Sheet</text>
+        <ellipse cx="76" cy="108" rx="20" ry="14" fill="#126d5f" fillOpacity="0.28" stroke="#126d5f" strokeWidth="1.5" />
+        <text x="76" y="135" textAnchor="middle" fill="#126d5f" fontSize="10" fontWeight="700">R-α</text>
+        <ellipse cx="134" cy="60" rx="14" ry="11" fill="#4a6b39" fillOpacity="0.28" stroke="#4a6b39" strokeWidth="1.4" />
+        <text x="134" y="43" textAnchor="middle" fill="#4a6b39" fontSize="9.5" fontWeight="700">L-α</text>
+
+        {/* Crosshair + Pin */}
+        <line x1={px} y1="12" x2={px} y2="152" stroke={pin.ok ? '#126d5f' : '#9b3a24'} strokeWidth="1.2" strokeDasharray="3 3" />
+        <line x1="22" y1={py} x2="190" y2={py} stroke={pin.ok ? '#126d5f' : '#9b3a24'} strokeWidth="1.2" strokeDasharray="3 3" />
+        <circle cx={px} cy={py} r="6.5" fill={pin.ok ? '#126d5f' : '#9b3a24'} stroke="white" strokeWidth="2" />
+        <text x="106" y="166" textAnchor="middle" fill="#50686d" fontSize="10.5" fontWeight="700">−180° ──── φ (X) ──── +180°</text>
+
+        {/* Right readout panel */}
+        <rect x="214" y="12" width="336" height="140" rx="12" fill={pin.ok ? '#ecf4f0' : '#fbe9e4'} stroke={pin.ok ? '#126d5f' : '#9b3a24'} strokeWidth="1.6" />
+        <text x="230" y="36" fill={pin.ok ? '#126d5f' : '#9b3a24'} fontSize="13" fontWeight="800">
+          Selected: {pin.lbl}
+        </text>
+        <text x="230" y="60" fill="#16333a" fontSize="11.5" fontWeight="600">
+          {pin.ok ? 'Safe backbone dihedral — zero atom collision!' : 'Steric collision — backbone atoms overlap!'}
+        </text>
+        <line x1="230" y1="74" x2="534" y2="74" stroke="#dcd5c5" />
+        <text x="230" y="96" fill="#4a6b39" fontSize="11.5" fontWeight="700">• Glycine (R = H): WIDEST allowed area (2022 Q9)</text>
+        <text x="230" y="118" fill="#b85828" fontSize="11.5" fontWeight="700">• Proline (ring): NARROWEST area (φ locked ~−60°)</text>
+        <text x="230" y="140" fill="#2d5986" fontSize="11" fontWeight="600">• Remember axes: X = φ (N–Cα), Y = ψ (Cα–C′)</text>
+      </svg>
+
+      <div className="rounded-lg bg-white border border-[#e5dfd0] px-3 py-2 text-xs text-[#16333a]">
+        {pin.note}
+      </div>
+    </div>
   );
 }
+
+// ============================================================================
+// LO 5.5: Interactive Globular Protein 5-Force Cross-Section Explorer
+// ============================================================================
+const FOLD_FORCES = [
+  { id: 'hydro', lbl: '1. Hydrophobic Core (#1!)', col: '#b85828', desc: 'MAIN DRIVING FORCE (2020 Q39)! Nonpolar side chains (I, L, V, F, W) cluster inside so trapped water cages are freed → huge +ΔS!' },
+  { id: 'hbond', lbl: '2. Hydrogen Bonds', col: '#126d5f', desc: 'Stabilize α-helices & β-sheets (backbone C=O···H–N, 2019 Q6) and polar surface interactions.' },
+  { id: 'salt', lbl: '3. Salt Bridges (+/−)', col: '#2d5986', desc: 'Electrostatic attraction between +Lys/Arg and −Asp/Glu on the protein surface or active site.' },
+  { id: 'ss', lbl: '4. Disulfide (Cys–S–S–Cys)', col: '#6b3fa0', desc: 'ONLY covalent tertiary cross-link! Staples extracellular/secreted proteins (insulin, antibodies) against unfolding.' },
+  { id: 'vdw', lbl: '5. Van der Waals', col: '#50686d', desc: 'Thousands of snug short-range dispersion contacts pack the hydrophobic core solid with zero wasted space.' },
+];
 
 function M5LO5() {
+  const [fId, setFId] = useState('hydro');
+  const cur = FOLD_FORCES.find((f) => f.id === fId) ?? FOLD_FORCES[0];
+
   return (
-    <svg viewBox="0 0 540 120" className="w-full h-auto" role="img" aria-label="Five stabilizing forces inside a globular protein">
-      <circle cx="96" cy="60" r="46" fill="#eaf0f7" stroke="#2d5986" strokeWidth="2" />
-      <circle cx="96" cy="60" r="26" fill="#fbf0e1" stroke="#b85828" strokeWidth="2" />
-      <text x="96" y="57" textAnchor="middle" fill="#b85828" fontSize="9.5" fontWeight="700">Hydrophobic</text>
-      <text x="96" y="69" textAnchor="middle" fill="#b85828" fontSize="9.5" fontWeight="700">Core (I,L,V,F)</text>
-      <text x="96" y="25" textAnchor="middle" fill="#2d5986" fontSize="9" fontWeight="700">Polar Shell</text>
-      <g transform="translate(166,14)" fontSize="10.5">
-        <text y="14" fill="#b85828" fontWeight="700">1. Hydrophobic Effect — #1 MAIN DRIVING FORCE of folding! (2020 Q39)</text>
-        <text y="36" fill="#126d5f" fontWeight="700">2. Hydrogen Bonds — Stabilize α-helices &amp; β-sheets (2019 Q6)</text>
-        <text y="58" fill="#2d5986" fontWeight="700">3. Electrostatic Salt Bridges — +Lys/Arg attracts −Asp/Glu</text>
-        <text y="80" fill="#50686d" fontWeight="700">4. Van der Waals — Tight core packing of nonpolar side chains</text>
-        <text y="102" fill="#4a6b39" fontWeight="700">5. Disulfide Bridges (Cys–S–S–Cys) — ONLY covalent tertiary cross-link!</text>
-      </g>
-    </svg>
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap gap-1.5 text-xs">
+        {FOLD_FORCES.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            onClick={() => setFId(f.id)}
+            className={`px-2.5 py-1 rounded-md font-bold border cursor-pointer ${
+              fId === f.id ? 'text-white' : 'bg-white text-[#16333a] border-[#dcd5c5]'
+            }`}
+            style={fId === f.id ? { backgroundColor: f.col, borderColor: f.col } : undefined}
+          >
+            {f.lbl}
+          </button>
+        ))}
+      </div>
+
+      <svg viewBox="0 0 580 132" className="w-full min-w-[440px] h-auto" role="img" aria-label="Interactive globular protein cross section highlighting 5 stabilizing forces">
+        {/* Aqueous shell */}
+        <circle cx="118" cy="66" r="56" fill="#eaf0f7" stroke={fId === 'salt' || fId === 'hbond' ? '#2d5986' : '#c7d8ea'} strokeWidth={fId === 'salt' || fId === 'hbond' ? 3 : 1.6} />
+        {/* Hydrophobic core */}
+        <circle cx="118" cy="66" r="32" fill="#fbf0e1" stroke={fId === 'hydro' || fId === 'vdw' ? '#b85828' : '#e6c7a1'} strokeWidth={fId === 'hydro' || fId === 'vdw' ? 3.2 : 1.6} />
+        <text x="118" y="62" textAnchor="middle" fill="#b85828" fontSize="10.5" fontWeight="800">Hydrophobic</text>
+        <text x="118" y="75" textAnchor="middle" fill="#b85828" fontSize="10" fontWeight="700">I · L · V · F</text>
+        {/* Disulfide bridge staple */}
+        <line x1="88" y1="30" x2="148" y2="30" stroke="#6b3fa0" strokeWidth={fId === 'ss' ? 4 : 2} strokeDasharray={fId === 'ss' ? undefined : '3 2'} />
+        <text x="118" y="25" textAnchor="middle" fill="#6b3fa0" fontSize="10" fontWeight="800">S—S</text>
+        {/* Salt bridge +/- */}
+        <circle cx="72" cy="86" r="9" fill="#2d5986" opacity={fId === 'salt' ? 1 : 0.4} />
+        <text x="72" y="90" textAnchor="middle" fill="white" fontSize="10" fontWeight="800">+</text>
+        <circle cx="90" cy="102" r="9" fill="#9b3a24" opacity={fId === 'salt' ? 1 : 0.4} />
+        <text x="90" y="106" textAnchor="middle" fill="white" fontSize="10" fontWeight="800">−</text>
+        {/* Water dipoles outside */}
+        <text x="26" y="42" fill="#2d5986" fontSize="10.5" fontWeight="700" className="bioc-bob">H₂O</text>
+        <text x="184" y="108" fill="#2d5986" fontSize="10.5" fontWeight="700" className="bioc-bob">H₂O (+ΔS!)</text>
+
+        {/* Right callout card */}
+        <rect x="218" y="14" width="352" height="104" rx="12" fill="#fffefa" stroke={cur.col} strokeWidth="2" />
+        <text x="234" y="38" fill={cur.col} fontSize="13" fontWeight="800">{cur.lbl}</text>
+        <foreignObject x="234" y="46" width="322" height="66">
+          <div className="text-xs text-[#16333a] leading-relaxed">{cur.desc}</div>
+        </foreignObject>
+      </svg>
+    </div>
   );
 }
 
+// ============================================================================
+// LO 5.6: Interactive α-Helix (n-4) vs 3_10-Helix (n-3) vs β-Sheet vs β-Turn Lab
+// ============================================================================
 function M5LO6() {
+  const [view, setView] = useState<'helix' | 'sheet' | 'turn'>('helix');
+  const [helixType, setHelixType] = useState<'alpha' | '310'>('alpha');
+  const [len, setLen] = useState(9);
+
+  const hbonds = helixType === 'alpha' ? Math.max(0, len - 4) : Math.max(0, len - 3);
+  const turns = (len / (helixType === 'alpha' ? 3.6 : 3.0)).toFixed(1);
+
   return (
-    <svg viewBox="0 0 540 132" className="w-full h-auto" role="img" aria-label="Alpha helix vs 3-10 helix vs beta sheet vs beta turn">
-      <rect x="6" y="8" width="172" height="116" rx="10" fill="#ecf4f0" stroke="#b8d8cc" />
-      <text x="92" y="26" textAnchor="middle" fill="#126d5f" fontSize="11" fontWeight="700">α-Helix (3.6 aa/turn)</text>
-      <text x="92" y="46" textAnchor="middle" fill="#16333a" fontSize="10.5" fontWeight="700">C=O(i) ··· H–N(i + 4)</text>
-      <text x="92" y="66" textAnchor="middle" fill="#126d5f" fontSize="10.5">Pitch = 5.4 Å · n − 4 H-bonds</text>
-      <text x="92" y="86" textAnchor="middle" fill="#50686d" fontSize="9.5">Best: Ala · Breaker: Pro!</text>
-      <text x="92" y="104" textAnchor="middle" fill="#b85828" fontSize="9.5" fontWeight="700">3₁₀-helix: i→i+3 (n − 3 · 2025 Q29)</text>
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            ['helix', '1. α-Helix vs 3₁₀-Helix (2025 Q29)'],
+            ['sheet', '2. Antiparallel vs Parallel β-Sheet'],
+            ['turn', '3. Type I / II β-Turn (2025 Q30)'],
+          ].map(([id, lbl]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setView(id as typeof view)}
+              className={`px-2.5 py-1.5 rounded-md font-bold border cursor-pointer ${
+                view === id ? 'bg-[#16333a] text-white border-[#16333a]' : 'bg-white text-[#16333a] border-[#dcd5c5]'
+              }`}
+            >
+              {lbl}
+            </button>
+          ))}
+        </div>
+      </div>
 
-      <rect x="186" y="8" width="168" height="116" rx="10" fill="#eaf0f7" stroke="#c4d5e8" />
-      <text x="270" y="26" textAnchor="middle" fill="#2d5986" fontSize="11" fontWeight="700">β-Sheets (Pleated)</text>
-      <text x="270" y="48" textAnchor="middle" fill="#16333a" fontSize="11" fontWeight="700">━━▶ (Antiparallel = Straighter)</text>
-      <text x="270" y="66" textAnchor="middle" fill="#2d5986" fontSize="11" fontWeight="700">◀━━ (Stronger H-bonds!)</text>
-      <text x="270" y="88" textAnchor="middle" fill="#50686d" fontSize="9.5">Side chains alternate UP/DOWN</text>
-      <text x="270" y="104" textAnchor="middle" fill="#2d5986" fontSize="9.5" fontWeight="700">Amphipathic: Polar–NP–Polar–NP!</text>
+      {view === 'helix' ? (
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex gap-1.5">
+              <button type="button" onClick={() => setHelixType('alpha')} className={`px-2.5 py-1 rounded font-bold border cursor-pointer ${helixType === 'alpha' ? 'bg-[#126d5f] text-white border-[#126d5f]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
+                α-Helix (i → i+4 · n − 4)
+              </button>
+              <button type="button" onClick={() => setHelixType('310')} className={`px-2.5 py-1 rounded font-bold border cursor-pointer ${helixType === '310' ? 'bg-[#b85828] text-white border-[#b85828]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
+                3₁₀-Helix (i → i+3 · n − 3!)
+              </button>
+            </div>
+            <label className="flex items-center gap-2 font-code font-bold text-[#16333a]">
+              <span>n = {len} residues</span>
+              <input type="range" min={6} max={16} value={len} onChange={(e) => setLen(Number(e.target.value))} className="w-24" />
+            </label>
+          </div>
 
-      <rect x="362" y="8" width="172" height="116" rx="10" fill="#fbf0e1" stroke="#e6c7a1" />
-      <text x="448" y="26" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">Type I β-Turn (180° Hairpin)</text>
-      <path d="M 402,82 L 402,52 Q 448,32 494,52 L 494,82" fill="none" stroke="#b85828" strokeWidth="3" />
-      <circle cx="424" cy="44" r="9" fill="#b85828" />
-      <text x="424" y="48" textAnchor="middle" fill="white" fontSize="9" fontWeight="700">P2</text>
-      <text x="448" y="96" textAnchor="middle" fill="#16333a" fontSize="10" fontWeight="700">Pos 2 = Proline! (2025 Q30)</text>
-      <text x="448" y="112" textAnchor="middle" fill="#50686d" fontSize="9.5">4 residues · i→i+3 H-bond</text>
-    </svg>
+          <svg viewBox="0 0 600 116" className="w-full min-w-[460px] h-auto" role="img" aria-label="Interactive helix hydrogen bond counter">
+            {Array.from({ length: Math.min(len, 10) }, (_, i) => {
+              const cx = 42 + i * 56;
+              const jump = helixType === 'alpha' ? 4 : 3;
+              const hasBond = i + jump < Math.min(len, 10);
+              return (
+                <g key={i}>
+                  {hasBond ? (
+                    <path
+                      d={`M ${cx},58 Q ${cx + jump * 28},16 ${cx + jump * 56},58`}
+                      fill="none"
+                      stroke={helixType === 'alpha' ? '#126d5f' : '#b85828'}
+                      strokeWidth="2"
+                      strokeDasharray="4 3"
+                    />
+                  ) : null}
+                  {i < Math.min(len, 10) - 1 ? <line x1={cx + 12} y1="70" x2={cx + 44} y2="70" stroke="#16333a" strokeWidth="2.4" /> : null}
+                  <circle cx={cx} cy="70" r="13" fill="#fffefa" stroke={helixType === 'alpha' ? '#126d5f' : '#b85828'} strokeWidth="2" />
+                  <text x={cx} y="74" textAnchor="middle" fill="#16333a" fontSize="11" fontWeight="700">{i + 1}</text>
+                </g>
+              );
+            })}
+            <text x="300" y="106" textAnchor="middle" fill={helixType === 'alpha' ? '#126d5f' : '#b85828'} fontSize="12" fontWeight="800">
+              {helixType === 'alpha'
+                ? `α-Helix (${len} res): ${hbonds} H-bonds (n − 4) · ${turns} turns · Length = ${(len * 1.5).toFixed(1)} Å`
+                : `3₁₀-Helix (${len} res · 2025 Q29!): ${hbonds} H-bonds (n − 3!) · ${turns} turns`}
+            </text>
+          </svg>
+        </div>
+      ) : view === 'sheet' ? (
+        <svg viewBox="0 0 600 124" className="w-full min-w-[460px] h-auto" role="img" aria-label="Antiparallel vs parallel beta sheets">
+          <rect x="10" y="10" width="280" height="104" rx="10" fill="#ecf4f0" stroke="#126d5f" strokeWidth="1.8" />
+          <text x="150" y="28" textAnchor="middle" fill="#126d5f" fontSize="12" fontWeight="800">ANTIPARALLEL (Stronger!)</text>
+          <text x="34" y="54" fill="#16333a" fontSize="11" fontWeight="700">N ━━━━━━━━━━━━━━▶ C</text>
+          <text x="34" y="84" fill="#16333a" fontSize="11" fontWeight="700">C ◀━━━━━━━━━━━━━━ N</text>
+          {[74, 124, 174, 224].map((x) => (
+            <line key={x} x1={x} y1="58" x2={x} y2="75" stroke="#126d5f" strokeWidth="2.4" strokeDasharray="3 2" />
+          ))}
+          <text x="150" y="104" textAnchor="middle" fill="#126d5f" fontSize="10.5" fontWeight="700">180° Straight Linear H-Bonds!</text>
+
+          <rect x="310" y="10" width="280" height="104" rx="10" fill="#fbf0e1" stroke="#b85828" strokeWidth="1.8" />
+          <text x="450" y="28" textAnchor="middle" fill="#b85828" fontSize="12" fontWeight="800">PARALLEL (Slightly Weaker)</text>
+          <text x="334" y="54" fill="#16333a" fontSize="11" fontWeight="700">N ━━━━━━━━━━━━━━▶ C</text>
+          <text x="334" y="84" fill="#16333a" fontSize="11" fontWeight="700">N ━━━━━━━━━━━━━━▶ C</text>
+          {[374, 424, 474, 524].map((x) => (
+            <line key={x} x1={x} y1="58" x2={x + 14} y2="75" stroke="#b85828" strokeWidth="2.4" strokeDasharray="3 2" />
+          ))}
+          <text x="450" y="104" textAnchor="middle" fill="#b85828" fontSize="10.5" fontWeight="700">Angled H-Bonds · Side chains alternate UP/DOWN</text>
+        </svg>
+      ) : (
+        <svg viewBox="0 0 600 120" className="w-full min-w-[460px] h-auto" role="img" aria-label="Type I and Type II beta turns">
+          <rect x="10" y="10" width="280" height="100" rx="10" fill="#fbf0e1" stroke="#b85828" strokeWidth="1.8" />
+          <text x="150" y="28" textAnchor="middle" fill="#b85828" fontSize="12" fontWeight="800">Type I β-Turn (2025 Q30!)</text>
+          <path d="M 76,84 L 76,56 Q 150,30 224,56 L 224,84" fill="none" stroke="#b85828" strokeWidth="3" />
+          <circle cx="116" cy="46" r="14" fill="#b85828" />
+          <text x="116" y="50" textAnchor="middle" fill="white" fontSize="10.5" fontWeight="800">Pro2</text>
+          <line x1="80" y1="78" x2="220" y2="78" stroke="#126d5f" strokeWidth="2" strokeDasharray="4 3" />
+          <text x="150" y="99" textAnchor="middle" fill="#16333a" fontSize="11" fontWeight="700">Proline at Position 2 · i → i+3 H-bond</text>
+
+          <rect x="310" y="10" width="280" height="100" rx="10" fill="#ecf4f0" stroke="#126d5f" strokeWidth="1.8" />
+          <text x="450" y="28" textAnchor="middle" fill="#126d5f" fontSize="12" fontWeight="800">Type II β-Turn</text>
+          <path d="M 376,84 L 376,56 Q 450,30 524,56 L 524,84" fill="none" stroke="#126d5f" strokeWidth="3" />
+          <circle cx="484" cy="46" r="14" fill="#126d5f" />
+          <text x="484" y="50" textAnchor="middle" fill="white" fontSize="10.5" fontWeight="800">Gly3</text>
+          <line x1="380" y1="78" x2="520" y2="78" stroke="#b85828" strokeWidth="2" strokeDasharray="4 3" />
+          <text x="450" y="99" textAnchor="middle" fill="#16333a" fontSize="11" fontWeight="700">Glycine at Position 3 (avoids steric clash!)</text>
+        </svg>
+      )}
+    </div>
   );
 }
 
+// ============================================================================
+// LO 5.7: Interactive Collagen Triple Helix vs. Transmembrane Kyte–Doolittle Peak
+// ============================================================================
 function M5LO7() {
-  return (
-    <svg viewBox="0 0 540 116" className="w-full h-auto" role="img" aria-label="Fibrous collagen triple helix vs transmembrane helix">
-      <rect x="8" y="10" width="256" height="96" rx="10" fill="#ecf4f0" stroke="#b8d8cc" />
-      <text x="136" y="30" textAnchor="middle" fill="#126d5f" fontSize="11" fontWeight="700">COLLAGEN TRIPLE HELIX (2024 Q16, 2025 Q32)</text>
-      <text x="136" y="52" textAnchor="middle" fill="#16333a" fontSize="11.5" fontWeight="700">— Gly — Pro — 4-Hyp —</text>
-      <text x="136" y="72" textAnchor="middle" fill="#50686d" fontSize="10">Tiny Gly fits inside tight triple-helix core;</text>
-      <text x="136" y="88" textAnchor="middle" fill="#126d5f" fontSize="10" fontWeight="700">Hyp modified AFTER translation (needs Vit C!)</text>
+  const [tab, setTab] = useState<'collagen' | 'tm'>('collagen');
 
-      <rect x="276" y="10" width="256" height="96" rx="10" fill="#fbf0e1" stroke="#e6c7a1" />
-      <text x="404" y="30" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">TRANSMEMBRANE α-HELIX (2024 Q6)</text>
-      <rect x="338" y="42" width="132" height="24" rx="6" fill="#b85828" />
-      <text x="404" y="58" textAnchor="middle" fill="white" fontSize="10" fontWeight="700">~20 Hydrophobic (I,V,L,F,M)</text>
-      <text x="308" y="58" textAnchor="middle" fill="#2d5986" fontSize="10" fontWeight="700">Polar</text>
-      <text x="500" y="58" textAnchor="middle" fill="#2d5986" fontSize="10" fontWeight="700">Polar</text>
-      <text x="404" y="88" textAnchor="middle" fill="#50686d" fontSize="10">Kyte–Doolittle peak &gt; +1.6 spans lipid bilayer!</text>
-    </svg>
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap gap-1.5 text-xs">
+        <button type="button" onClick={() => setTab('collagen')} className={`px-2.5 py-1.5 rounded-md font-bold border cursor-pointer ${tab === 'collagen' ? 'bg-[#126d5f] text-white border-[#126d5f]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
+          Collagen Triple Helix (2024 Q16 · 2025 Q32)
+        </button>
+        <button type="button" onClick={() => setTab('tm')} className={`px-2.5 py-1.5 rounded-md font-bold border cursor-pointer ${tab === 'tm' ? 'bg-[#b85828] text-white border-[#b85828]' : 'bg-white text-[#16333a] border-[#dcd5c5]'}`}>
+          Transmembrane Helix &amp; K&amp;D Plot (2024 Q6)
+        </button>
+      </div>
+
+      {tab === 'collagen' ? (
+        <svg viewBox="0 0 600 120" className="w-full min-w-[460px] h-auto" role="img" aria-label="Collagen Gly-Pro-4-Hyp triple helix rope">
+          {/* 3 braided collagen strands */}
+          <path d="M 24,52 Q 80,18 136,52 Q 192,86 248,52 Q 304,18 360,52" fill="none" stroke="#126d5f" strokeWidth="4" />
+          <path d="M 24,64 Q 80,98 136,64 Q 192,30 248,64 Q 304,98 360,64" fill="none" stroke="#2d5986" strokeWidth="4" />
+          <path d="M 24,58 Q 80,58 136,58 Q 192,58 248,58 Q 304,58 360,58" fill="none" stroke="#b85828" strokeWidth="3.2" strokeDasharray="6 4" />
+          {[80, 192, 304].map((x) => (
+            <g key={x}>
+              <circle cx={x} cy="58" r="11" fill="#fffefa" stroke="#126d5f" strokeWidth="2" />
+              <text x={x} y="62" textAnchor="middle" fill="#126d5f" fontSize="9.5" fontWeight="800">Gly</text>
+            </g>
+          ))}
+          <rect x="382" y="14" width="206" height="92" rx="10" fill="#ecf4f0" stroke="#126d5f" strokeWidth="1.6" />
+          <text x="485" y="36" textAnchor="middle" fill="#126d5f" fontSize="12" fontWeight="800">—Gly—Pro—4-Hyp—</text>
+          <text x="485" y="56" textAnchor="middle" fill="#16333a" fontSize="11">Only tiny Gly fits the center!</text>
+          <text x="485" y="74" textAnchor="middle" fill="#16333a" fontSize="11">3 left chains → right rope</text>
+          <text x="485" y="94" textAnchor="middle" fill="#b85828" fontSize="11" fontWeight="700">4-Hyp needs Vitamin C!</text>
+        </svg>
+      ) : (
+        <svg viewBox="0 0 600 124" className="w-full min-w-[460px] h-auto" role="img" aria-label="Kyte-Doolittle hydropathy plot showing a transmembrane helix peak">
+          <line x1="36" y1="68" x2="360" y2="68" stroke="#50686d" strokeWidth="1.4" strokeDasharray="4 3" />
+          <text x="16" y="72" fill="#50686d" fontSize="10" fontWeight="700">0</text>
+          <text x="10" y="28" fill="#b85828" fontSize="10" fontWeight="700">+3</text>
+          <text x="10" y="110" fill="#2d5986" fontSize="10" fontWeight="700">−3</text>
+          {/* Shaded transmembrane peak */}
+          <path d="M 38,88 L 96,94 L 138,72 L 166,24 L 238,22 L 266,72 L 310,98 L 356,84" fill="none" stroke="#b85828" strokeWidth="3" />
+          <rect x="158" y="16" width="88" height="52" rx="6" fill="#b85828" fillOpacity="0.16" stroke="#b85828" strokeDasharray="3 3" />
+          <text x="202" y="46" textAnchor="middle" fill="#9b3a24" fontSize="11" fontWeight="800">~20 AAs &gt; +1.6</text>
+
+          <rect x="378" y="14" width="212" height="96" rx="10" fill="#fbf0e1" stroke="#b85828" strokeWidth="1.6" />
+          <text x="484" y="36" textAnchor="middle" fill="#b85828" fontSize="12" fontWeight="800">Transmembrane α-Helix!</text>
+          <text x="484" y="56" textAnchor="middle" fill="#16333a" fontSize="11">20 hydrophobic AAs (I, V, L, F, M)</text>
+          <text x="484" y="74" textAnchor="middle" fill="#16333a" fontSize="11">20 × 1.5 Å = 30 Å bilayer width!</text>
+          <text x="484" y="94" textAnchor="middle" fill="#2d5986" fontSize="10.5" fontWeight="700">Negative zones = polar loops in water</text>
+        </svg>
+      )}
+    </div>
   );
 }
+
+// ============================================================================
+// LO 5.8: Interactive Clinical Misfolding Case Switcher (4 Prof. Ling Cases!)
+// ============================================================================
+const CLINICAL_CASES = [
+  { id: 'sickle', name: 'Sickle Cell (Glu6Val)', swap: '−Polar Glu → Oily Val', impact: 'Creates a sticky hydrophobic Velcro patch on Hemoglobin’s surface → Hb molecules polymerize into rigid rods → sickle RBCs!', col: '#9b3a24' },
+  { id: 'oi', name: 'Brittle Bone (OI)', swap: 'Tiny Gly → Bulky Cys', impact: 'Replacing Gly in collagen’s Gly–X–Y repeat jams the tight triple-helix center → triple helix can’t close → fragile bones!', col: '#b85828' },
+  { id: 'hurler', name: 'Hurler (Lys469Pro)', swap: 'Lys → Helix-Breaker Pro', impact: 'Dropping rigid Proline into an α-helix snaps the lysosomal enzyme IDUA → toxic GAGs accumulate!', col: '#2d5986' },
+  { id: 'amyloid', name: 'Alzheimer’s / Prion', swap: 'Native Fold → Cross-β Fibril', impact: 'Exposed hydrophobic cores stack into insoluble β-sheet amyloid plaques that kill neurons!', col: '#6b3fa0' },
+];
 
 function M5LO8() {
+  const [cid, setCid] = useState('sickle');
+  const c = CLINICAL_CASES.find((x) => x.id === cid) ?? CLINICAL_CASES[0];
+
   return (
-    <svg viewBox="0 0 540 104" className="w-full h-auto" role="img" aria-label="Normal protein folding vs amyloid misfolding disease">
-      <rect x="10" y="18" width="144" height="66" rx="10" fill="#ecf4f0" stroke="#126d5f" strokeWidth="1.8" />
-      <text x="82" y="44" textAnchor="middle" fill="#126d5f" fontSize="11.5" fontWeight="700">Native Folded Protein</text>
-      <text x="82" y="64" textAnchor="middle" fill="#50686d" fontSize="10">Assisted by Chaperones</text>
-      <text x="176" y="55" textAnchor="middle" fill="#b85828" fontSize="14" fontWeight="700">⚡→</text>
-      <rect x="200" y="18" width="150" height="66" rx="10" fill="#fbf0e1" stroke="#b85828" strokeWidth="1.8" />
-      <text x="275" y="44" textAnchor="middle" fill="#b85828" fontSize="11.5" fontWeight="700">Misfolded β-Rich State</text>
-      <text x="275" y="64" textAnchor="middle" fill="#50686d" fontSize="10">Exposed sticky core</text>
-      <line x1="354" y1="51" x2="384" y2="51" stroke="#9b3a24" strokeWidth="2.5" className="bioc-flow" />
-      <rect x="388" y="18" width="142" height="66" rx="10" fill="#fbe9e4" stroke="#9b3a24" strokeWidth="2" />
-      <text x="459" y="42" textAnchor="middle" fill="#9b3a24" fontSize="11.5" fontWeight="700">Amyloid Fibril Plaques</text>
-      <text x="459" y="62" textAnchor="middle" fill="#16333a" fontSize="10">Alzheimer’s · Prion (CJD)</text>
-    </svg>
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap gap-1.5 text-xs">
+        {CLINICAL_CASES.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setCid(item.id)}
+            className={`px-2.5 py-1.5 rounded-md font-bold border cursor-pointer ${
+              cid === item.id ? 'text-white' : 'bg-white text-[#16333a] border-[#dcd5c5]'
+            }`}
+            style={cid === item.id ? { backgroundColor: item.col, borderColor: item.col } : undefined}
+          >
+            {item.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-xl bg-white border-l-4 p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center text-xs" style={{ borderLeftColor: c.col }}>
+        <div className="sm:col-span-4 rounded-lg px-3 py-2 text-center font-code font-bold text-white" style={{ backgroundColor: c.col }}>
+          {c.swap}
+        </div>
+        <div className="sm:col-span-8 text-[#16333a] leading-relaxed">
+          <strong style={{ color: c.col }}>{c.name}:</strong> {c.impact}
+        </div>
+      </div>
+    </div>
   );
 }
 
+// ============================================================================
+// LO 5.9: Interactive Structural Biology Method Chooser
+// ============================================================================
+const METHODS = [
+  { id: 'xray', name: 'X-Ray Crystallography', badge: 'Atomic 3D', pro: 'Highest atomic resolution', con: 'Bottleneck: MUST grow ordered protein crystals (hard for membrane/flexible proteins!)', col: '#126d5f' },
+  { id: 'cryo', name: 'Cryo-EM (2017 Nobel)', badge: 'NO Crystals!', pro: 'Flash-freezes native complexes in vitreous ice (2–4 Å); ideal for giant & membrane complexes!', con: 'Harder for very tiny proteins', col: '#b85828' },
+  { id: 'nmr', name: 'NMR Spectroscopy', badge: 'In Solution', pro: 'Captures 3D shape + real-time motion in liquid water!', con: 'Limited to smaller proteins (< ~40 kDa)', col: '#2d5986' },
+  { id: 'cd', name: 'Circular Dichroism (CD)', badge: '2° Check', pro: 'Fast optical test measuring % α-helix vs. β-sheet & unfolding', con: 'No atomic 3D coordinates', col: '#50686d' },
+  { id: 'ai', name: 'AlphaFold / Rosetta (2024 Nobel)', badge: 'AI Prediction', pro: 'Predicts 3D fold from 1° sequence in minutes (AlphaFold) or designs brand-new proteins (Rosetta)!', con: 'Needs experimental verification', col: '#6b3fa0' },
+];
+
 function M5LO9() {
+  const [mid, setMid] = useState('cryo');
+  const cur = METHODS.find((m) => m.id === mid) ?? METHODS[0];
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-      {[
-        { name: 'X-Ray Crystallography', best: 'Atomic detail — needs crystals!', col: '#126d5f' },
-        { name: 'NMR Spectroscopy', best: 'Small proteins moving in solution!', col: '#2d5986' },
-        { name: 'Cryo-EM', best: 'Giant complexes frozen in ice (no crystals!)', col: '#b85828' },
-        { name: 'AlphaFold AI', best: 'Predicts 3D fold from 1° sequence!', col: '#4a6b39' },
-      ].map((m) => (
-        <div key={m.name} className="rounded-lg bg-white border border-[#dcd5c5] p-2.5 space-y-1">
-          <div className="h-1 w-8 rounded-full" style={{ backgroundColor: m.col }} />
-          <div className="font-bold text-[#16333a]">{m.name}</div>
-          <div className="text-[11px] text-[#50686d] leading-snug">{m.best}</div>
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap gap-1.5 text-xs">
+        {METHODS.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => setMid(m.id)}
+            className={`px-2.5 py-1.5 rounded-md font-bold border cursor-pointer ${
+              mid === m.id ? 'text-white' : 'bg-white text-[#16333a] border-[#dcd5c5]'
+            }`}
+            style={mid === m.id ? { backgroundColor: m.col, borderColor: m.col } : undefined}
+          >
+            {m.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-xl bg-white border-l-4 p-3 text-xs space-y-1.5" style={{ borderLeftColor: cur.col }}>
+        <div className="flex items-center justify-between gap-2">
+          <strong className="text-sm" style={{ color: cur.col }}>{cur.name}</strong>
+          <span className="font-code font-bold px-2 py-0.5 rounded bg-[#faf7f0] border border-[#dcd5c5] text-[#16333a]">{cur.badge}</span>
         </div>
-      ))}
+        <div className="text-[#16333a]"><strong>Superpower:</strong> {cur.pro}</div>
+        <div className="text-[#50686d]"><strong>Limitation:</strong> {cur.con}</div>
+      </div>
     </div>
   );
 }
