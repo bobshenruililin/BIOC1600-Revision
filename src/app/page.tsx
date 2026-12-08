@@ -184,11 +184,11 @@ export default function HomePage() {
           {
             step: '03',
             icon: ClipboardCheck,
-            title: '210 Real HKU Past-Paper MCQs',
-            desc: 'Every single LO links straight to real 2019–2025 exam questions with vector diagrams, step-by-step math, and why every wrong distractor is a trap.',
+            title: 'All 350 Real HKU Past-Paper MCQs',
+            desc: 'All 7 full exams (2019–2025, 50/50 each) organized BY TOPIC/MODULE and by Learning Objective — with Study Mode, vector figures, and distractor traps.',
             accent: '#b85828',
             href: '/exam',
-            cta: 'Browse Past Papers',
+            cta: 'Open By-Topic Past Papers',
           },
           {
             step: '04',

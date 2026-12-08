@@ -10,9 +10,11 @@ import { useStudyProgress } from '@/hooks/useStudyProgress';
 export function QuestionCard({
   question,
   compact = false,
+  forceReveal = false,
 }: {
   question: PastPaperQuestion;
   compact?: boolean;
+  forceReveal?: boolean;
 }) {
   const { progress, recordAnswer, toggleBookmark } = useStudyProgress();
   const savedAttempt = progress.attempts[question.id];
@@ -21,8 +23,11 @@ export function QuestionCard({
   const [selected, setSelected] = useState<string | null>(savedAttempt?.selected ?? null);
   const [revealed, setRevealed] = useState<boolean>(Boolean(savedAttempt));
 
+  const isRevealed = revealed || forceReveal;
+  const isStudyPreviewOnly = forceReveal && !revealed;
+
   const handleSelect = (label: string) => {
-    if (revealed) return;
+    if (isRevealed) return;
     setSelected(label);
     setRevealed(true);
     recordAnswer(question.id, label, label === question.correctLabel);
@@ -42,6 +47,8 @@ export function QuestionCard({
           ? isCorrect
             ? 'border-[#126d5f]/50'
             : 'border-[#b85828]/60'
+          : forceReveal
+          ? 'border-[#2d5986]/40'
           : 'border-[#dcd5c5]'
       } ${compact ? 'p-4' : 'p-5'}`}
     >
@@ -105,7 +112,7 @@ export function QuestionCard({
 
           let btnStyle =
             'bg-[#faf7f0] border-[#e5dfd0] text-[#16333a] hover:bg-[#ecf4f0] hover:border-[#126d5f]/50 cursor-pointer';
-          if (revealed) {
+          if (isRevealed) {
             if (isThisCorrect) {
               btnStyle = 'bg-[#ecf4f0] border-[#126d5f] text-[#16333a] ring-1 ring-[#126d5f]';
             } else if (isThisSelected && !isThisCorrect) {
@@ -119,15 +126,15 @@ export function QuestionCard({
             <button
               key={opt.label}
               type="button"
-              disabled={revealed}
+              disabled={isRevealed}
               onClick={() => handleSelect(opt.label)}
               className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition-all flex items-start gap-3 ${btnStyle}`}
             >
               <span
                 className={`shrink-0 w-6 h-6 rounded-md font-code text-xs font-bold flex items-center justify-center mt-0.5 ${
-                  revealed && isThisCorrect
+                  isRevealed && isThisCorrect
                     ? 'bg-[#126d5f] text-white'
-                    : revealed && isThisSelected
+                    : isRevealed && isThisSelected
                     ? 'bg-[#b85828] text-white'
                     : 'bg-white border border-[#dcd5c5] text-[#16333a]'
                 }`}
@@ -135,10 +142,10 @@ export function QuestionCard({
                 {opt.label}
               </span>
               <span className="flex-1 leading-snug">{opt.text}</span>
-              {revealed && isThisCorrect ? (
+              {isRevealed && isThisCorrect ? (
                 <CheckCircle2 className="w-5 h-5 text-[#126d5f] shrink-0 mt-0.5" />
               ) : null}
-              {revealed && isThisSelected && !isThisCorrect ? (
+              {isRevealed && isThisSelected && !isThisCorrect ? (
                 <XCircle className="w-5 h-5 text-[#b85828] shrink-0 mt-0.5" />
               ) : null}
             </button>
@@ -147,19 +154,39 @@ export function QuestionCard({
       </div>
 
       {/* Step-by-step worked solution & distractor breakdown */}
-      {revealed ? (
+      {isRevealed ? (
         <div className="mt-4 pt-4 border-t border-[#e5dfd0] space-y-3">
           <div
             className={`rounded-xl p-3.5 border ${
-              isCorrect
+              isStudyPreviewOnly
+                ? 'bg-[#eaf0f7]/70 border-[#b6cbe0]'
+                : isCorrect
                 ? 'bg-[#ecf4f0]/75 border-[#b8d8cc]'
                 : 'bg-[#fbe9e4]/75 border-[#e4b6a7]'
             }`}
           >
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles className={`w-4 h-4 ${isCorrect ? 'text-[#126d5f]' : 'text-[#b85828]'}`} />
-              <span className={isCorrect ? 'text-[#126d5f]' : 'text-[#9b3a24]'}>
-                {isCorrect
+              <Sparkles
+                className={`w-4 h-4 ${
+                  isStudyPreviewOnly
+                    ? 'text-[#2d5986]'
+                    : isCorrect
+                    ? 'text-[#126d5f]'
+                    : 'text-[#b85828]'
+                }`}
+              />
+              <span
+                className={
+                  isStudyPreviewOnly
+                    ? 'text-[#2d5986]'
+                    : isCorrect
+                    ? 'text-[#126d5f]'
+                    : 'text-[#9b3a24]'
+                }
+              >
+                {isStudyPreviewOnly
+                  ? `Study Mode · Verified Answer ${question.correctLabel} — Step-by-Step Solution`
+                  : isCorrect
                   ? `Spot on! Answer ${question.correctLabel} — Step-by-Step Reasoning`
                   : `Not quite (you picked ${selected}; verified answer is ${question.correctLabel}) — Here’s Why`}
               </span>

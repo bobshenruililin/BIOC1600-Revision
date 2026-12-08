@@ -6,7 +6,7 @@ import { Navbar } from '@/components/Navbar';
 export const metadata: Metadata = {
   title: 'BIOC1600 Atlas — Visual Revision & Past Paper Studio',
   description:
-    'Zero-prerequisite interactive visual revision atlas for HKU BIOC1600 / BBMS1003 Perspectives in Biochemistry, covering all 10 modules, 54 Learning Outcomes, interactive molecular visualizers, inline plain-English glossary, infinite calculation drills, and 210 verified 2019–2025 past paper MCQs.',
+    'Zero-prerequisite interactive visual revision atlas for HKU BIOC1600 / BBMS1003 Perspectives in Biochemistry, covering all 10 modules, 54 Learning Outcomes, interactive molecular visualizers, inline plain-English glossary, infinite calculation drills, and all 350 verified 2019–2025 past paper MCQs.',
 };
 
 export default function RootLayout({

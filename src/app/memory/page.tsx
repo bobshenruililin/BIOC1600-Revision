@@ -208,7 +208,7 @@ export default function MemoryVaultPage() {
           <div className="lg:col-span-8 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecf4f0] text-[#126d5f] text-xs font-bold uppercase tracking-wider">
               <Brain className="w-3.5 h-3.5" />
-              Past-Paper Audited (2019–2025 · 210 MCQs)
+              Past-Paper Audited (2019–2025 · All 350 MCQs)
             </div>
             <h1 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#16333a] leading-[1.12]">
               The Memory Vault: Every Specific Detail You Need Cold — With Visuals, Tricks &amp; Plain English.

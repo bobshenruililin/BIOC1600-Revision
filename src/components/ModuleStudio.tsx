@@ -24,7 +24,7 @@ import {
 import type { ModuleData, LearningOutcome } from '@/types/atlas';
 import { MODULES, TRACK_META } from '@/data/modules';
 import { MODULE_VIDEOS } from '@/data/moduleVideos';
-import { getQuestionsByIds, getQuestionsByModule } from '@/data/pastPapers';
+import { getQuestionsByIds, getQuestionsByLo, getQuestionsByModule } from '@/data/pastPapers';
 import { ModuleVisualizerSwitch } from '@/components/visualizers/ModuleVisualizerSwitch';
 import { RichGlossaryText } from '@/components/RichGlossaryText';
 import { VisualFormulaCard } from '@/components/VisualFormulaCard';
@@ -47,7 +47,16 @@ function LearningOutcomeCard({
 }) {
   const [showQuestions, setShowQuestions] = useState(false);
   const [showSelfCheck, setShowSelfCheck] = useState(false);
-  const linkedQs = getQuestionsByIds(lo.linkedQuestionIds);
+  const byLo = getQuestionsByLo(lo.id);
+  const byManual = getQuestionsByIds(lo.linkedQuestionIds);
+  const seen = new Set<string>();
+  const linkedQs = [...byLo, ...byManual]
+    .filter((q) => {
+      if (seen.has(q.id)) return false;
+      seen.add(q.id);
+      return true;
+    })
+    .sort((a, b) => b.year - a.year || a.questionNumber - b.questionNumber);
 
   return (
     <article

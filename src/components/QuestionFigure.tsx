@@ -1,6 +1,7 @@
 'use client';
 
 import type { FigureId } from '@/types/atlas';
+import { renderExtraFigure } from './QuestionFigureExtra';
 
 export function QuestionFigure({ figureId }: { figureId: FigureId }) {
   return (
@@ -200,15 +201,15 @@ function renderSvg(id: FigureId) {
           <line x1="118" y1="46" x2="118" y2="18" stroke="#16333a" strokeWidth="2" />
           <text x="118" y="13" textAnchor="middle" fill="#16333a" fontSize="10" fontWeight="700">CH₂OH (C6 — achiral)</text>
           {[
-            [216, 82, 'C1*'],
-            [184, 118, 'C2*'],
-            [118, 118, 'C3*'],
-            [84, 82, 'C4*'],
-            [118, 46, 'C5*'],
-          ].map(([cx, cy, lbl]) => (
+            [216, 82, 'C1*', 16, 4],
+            [184, 118, 'C2*', 16, 4],
+            [118, 118, 'C3*', -26, 4],
+            [84, 82, 'C4*', -28, 4],
+            [118, 46, 'C5*', -28, 4],
+          ].map(([cx, cy, lbl, dx, dy]) => (
             <g key={lbl as string}>
               <circle cx={cx as number} cy={cy as number} r="6" fill="#126d5f" />
-              <text x={(cx as number) + 16} y={(cy as number) + 4} fill="#126d5f" fontSize="10" fontWeight="700">{lbl}</text>
+              <text x={(cx as number) + (dx as number)} y={(cy as number) + (dy as number)} fill="#126d5f" fontSize="10" fontWeight="700">{lbl}</text>
             </g>
           ))}
         </svg>
@@ -504,15 +505,18 @@ function renderSvg(id: FigureId) {
       return (
         <svg viewBox="0 0 400 115" className="w-full h-auto" role="img" aria-label="Histidine charge states at pH 5">
           <text x="200" y="34" textAnchor="middle" fill="#16333a" fontSize="12" fontWeight="700">
-            Histidine at pH 5.0 (pK₁ = 1.8, pK_R = 6.0, pK₂ = 9.2)
+            Histidine at pH 5.0 (pK₁ = 1.82, pK_R = 5.97, pK₂ = 9.17)
           </text>
           <text x="200" y="64" textAnchor="middle" fill="#126d5f" fontSize="11.5" fontWeight="700">
-            –COO⁻ (−1) · –NH₃⁺ (+1) · Imidazole ring protonated (+1, since 5.0 &lt; 6.0)
+            Compare pH 5.0 against each pKa to find the dominant protonation state
           </text>
-          <text x="200" y="92" textAnchor="middle" fill="#b85828" fontSize="12" fontWeight="700">
-            Net charge = +1
+          <text x="200" y="92" textAnchor="middle" fill="#50686d" fontSize="10.5" fontWeight="600">
+            pH &gt; pKa ⇒ deprotonated · pH &lt; pKa ⇒ protonated
           </text>
         </svg>
       );
+
+    default:
+      return renderExtraFigure(id);
   }
 }
